@@ -1,0 +1,3235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Sanctuary</title>
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS: OBSIDIAN PRISM (Dark Holo) & OPAL PEARL (Light Holo)
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg-base: #090613;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.28) 0%, transparent 45%),
+                     radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+                     radial-gradient(circle at 74% 84%, rgba(236, 72, 153, 0.25) 0%, transparent 48%),
+                     radial-gradient(circle at 18% 82%, rgba(45, 212, 191, 0.16) 0%, transparent 46%),
+                     linear-gradient(145deg, #090613 0%, #140b29 46%, #0c1229 100%);
+      --bg-sidebar: rgba(16, 10, 32, 0.72);
+      --bg-card: rgba(20, 13, 38, 0.62);
+      --bg-card-elevated: rgba(27, 18, 50, 0.84);
+      --bg-input: rgba(12, 8, 25, 0.74);
+      --text-primary: #F8F5FF;
+      --text-secondary: #C8BFE0;
+      --text-muted: #9388B5;
+      --border-soft: rgba(226, 200, 255, 0.16);
+      --border-strong: rgba(226, 200, 255, 0.36);
+      --holo-gradient: linear-gradient(125deg, #f472b6 0%, #a78bfa 28%, #38bdf8 55%, #5eead4 78%, #f5d0fe 100%);
+      --holo-border: linear-gradient(135deg, rgba(244,114,182,0.58), rgba(167,139,250,0.52), rgba(56,189,248,0.52), rgba(245,208,254,0.58));
+      --holo-soft: linear-gradient(135deg, rgba(244,114,182,0.14), rgba(167,139,250,0.14), rgba(56,189,248,0.14));
+      --accent-rose: #f472b6;
+      --accent-lavender: #c4b5fd;
+      --accent-aqua: #67e8f9;
+      --accent-mint: #5eead4;
+      --accent-pearl: #fde68a;
+      --status-ahead: #5eead4;
+      --status-ahead-bg: rgba(94, 234, 212, 0.14);
+      --status-onpace: #a5b4fc;
+      --status-onpace-bg: rgba(165, 180, 252, 0.16);
+      --status-behind: #fcd34d;
+      --status-behind-bg: rgba(252, 211, 77, 0.14);
+      --status-risk: #fb7185;
+      --status-risk-bg: rgba(251, 113, 133, 0.16);
+      --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.08);
+      --wax-bg: conic-gradient(from 160deg, #ec4899, #8b5cf6, #38bdf8, #a78bfa, #f472b6, #ec4899);
+      --spark-front-bg: linear-gradient(135deg, #271042 0%, #14193d 42%, #36133a 78%, #102a3d 100%);
+      --heat-0: rgba(255,255,255,0.05);
+      --heat-1: rgba(167,139,250,0.28);
+      --heat-2: rgba(244,114,182,0.44);
+      --heat-3: rgba(56,189,248,0.60);
+      --heat-4: linear-gradient(135deg, #f472b6, #a78bfa, #5eead4);
+      --star-opacity: 0.55;
+      --modal-backdrop: rgba(6, 3, 14, 0.76);
+      --btn-text: #FFFFFF;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #FAF6FF;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.24) 0%, transparent 46%),
+                     radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+                     radial-gradient(circle at 72% 84%, rgba(196, 181, 253, 0.30) 0%, transparent 48%),
+                     radial-gradient(circle at 20% 80%, rgba(94, 234, 212, 0.20) 0%, transparent 46%),
+                     linear-gradient(145deg, #fdf8ff 0%, #f5efff 48%, #f0fbff 100%);
+      --bg-sidebar: rgba(255, 255, 255, 0.74);
+      --bg-card: rgba(255, 255, 255, 0.68);
+      --bg-card-elevated: rgba(255, 255, 255, 0.90);
+      --bg-input: rgba(248, 244, 255, 0.88);
+      --text-primary: #211433;
+      --text-secondary: #53436E;
+      --text-muted: #766694;
+      --border-soft: rgba(124, 58, 237, 0.16);
+      --border-strong: rgba(124, 58, 237, 0.34);
+      --holo-gradient: linear-gradient(125deg, #db2777 0%, #7c3aed 28%, #0284c7 55%, #0d9488 78%, #c026d3 100%);
+      --holo-border: linear-gradient(135deg, rgba(236,72,153,0.45), rgba(139,92,246,0.42), rgba(14,165,233,0.42), rgba(45,212,191,0.45));
+      --holo-soft: linear-gradient(135deg, rgba(236,72,153,0.10), rgba(139,92,246,0.10), rgba(14,165,233,0.10));
+      --accent-rose: #db2777;
+      --accent-lavender: #7c3aed;
+      --accent-aqua: #0284c7;
+      --accent-mint: #0d9488;
+      --accent-pearl: #b45309;
+      --status-ahead: #0f766e;
+      --status-ahead-bg: rgba(20, 184, 166, 0.14);
+      --status-onpace: #5b21b6;
+      --status-onpace-bg: rgba(139, 92, 246, 0.13);
+      --status-behind: #b45309;
+      --status-behind-bg: rgba(245, 158, 11, 0.16);
+      --status-risk: #be123c;
+      --status-risk-bg: rgba(244, 63, 94, 0.14);
+      --shadow-card: 0 14px 36px -18px rgba(76, 29, 149, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+      --wax-bg: conic-gradient(from 160deg, #f472b6, #a78bfa, #38bdf8, #5eead4, #f9a8d4, #f472b6);
+      --spark-front-bg: linear-gradient(135deg, #fce7f3 0%, #ede9fe 42%, #e0f2fe 78%, #ccfbf1 100%);
+      --heat-0: rgba(124,58,237,0.06);
+      --heat-1: rgba(167,139,250,0.34);
+      --heat-2: rgba(244,114,182,0.48);
+      --heat-3: rgba(56,189,248,0.58);
+      --heat-4: linear-gradient(135deg, #ec4899, #8b5cf6, #0ea5e9);
+      --star-opacity: 0.22;
+      --modal-backdrop: rgba(33, 20, 51, 0.44);
+      --btn-text: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Animated Iridescent Aurora Orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(38% 34% at 24% 28%, rgba(236, 72, 153, 0.16) 0%, transparent 70%),
+        radial-gradient(36% 32% at 76% 24%, rgba(56, 189, 248, 0.16) 0%, transparent 70%),
+        radial-gradient(40% 36% at 54% 78%, rgba(167, 139, 250, 0.18) 0%, transparent 72%);
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--star-opacity);
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 22%, #f5d0fe 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 36% 64%, #bae6fd 0%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 64% 18%, #fbcfe8 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 84% 46%, #e0f2fe 0%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 26% 86%, #ddd6fe 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 74% 88%, #f5d0fe 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 14%, #a5f3fc 0%, transparent 100%);
+      background-size: 520px 520px;
+    }
+
+    body.reduce-motion::before,
+    body.reduce-motion .holo-shimmer,
+    body.reduce-motion .wax-seal-spin,
+    body.reduce-motion .tab-panel,
+    body.reduce-motion .prism-border::before {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50% { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.02); }
+    }
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .font-serif-ed { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Holographic Gradient Text */
+    .holo-text {
+      background: var(--holo-gradient);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: holoShift 10s ease infinite;
+    }
+
+    /* Glassmorphic Holographic Card */
+    .sanctuary-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-soft);
+      border-radius: 1.35rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.35s ease;
+    }
+    .sanctuary-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Subtle Animated Prism Hairline Border for Feature Cards */
+    .prism-border {
+      position: relative;
+      border-color: transparent !important;
+    }
+    .prism-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1.25px;
+      border-radius: inherit;
+      background: var(--holo-border);
+      background-size: 250% 250%;
+      animation: holoShift 12s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .sanctuary-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      border-radius: 0.85rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sanctuary-input::placeholder { color: var(--text-muted); }
+    .sanctuary-input:focus {
+      border-color: var(--accent-lavender);
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.20);
+    }
+
+    /* Holographic Foil Primary Button */
+    .btn-primary {
+      background: var(--holo-gradient);
+      background-size: 240% 240%;
+      color: var(--btn-text);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 0.9rem;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 22px -8px rgba(139, 92, 246, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      animation: holoShift 11s ease infinite;
+    }
+    .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 10px 28px -8px rgba(236, 72, 153, 0.60); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      background: var(--holo-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    /* Navigation Pills */
+    .nav-item {
+      color: var(--text-secondary);
+      border-radius: 0.95rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      color: var(--text-primary);
+      background: var(--holo-soft);
+    }
+    .nav-item.active {
+      color: var(--text-primary);
+      background: var(--holo-soft);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+    }
+
+    /* Status Badges */
+    .badge-ahead { background: var(--status-ahead-bg); color: var(--status-ahead); border: 1px solid rgba(94, 234, 212, 0.36); }
+    .badge-onpace { background: var(--status-onpace-bg); color: var(--status-onpace); border: 1px solid rgba(165, 180, 252, 0.36); }
+    .badge-behind { background: var(--status-behind-bg); color: var(--status-behind); border: 1px solid rgba(252, 211, 77, 0.36); }
+    .badge-risk { background: var(--status-risk-bg); color: var(--status-risk); border: 1px solid rgba(251, 113, 133, 0.38); }
+    .badge-done {
+      background: var(--holo-gradient);
+      background-size: 220% 220%;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      animation: holoShift 7s ease infinite;
+    }
+
+    /* Holographic Progress Bar */
+    .holo-bar {
+      background: var(--holo-gradient);
+      background-size: 220% 220%;
+      animation: holoShift 9s ease infinite;
+    }
+
+    /* 3D Holographic Affirmation Flip Card */
+    .affirm-scene { perspective: 1100px; }
+    .affirm-card {
+      position: relative;
+      width: 100%;
+      min-height: 224px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .affirm-card.is-flipped { transform: rotateY(180deg); }
+    .affirm-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.6rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .affirm-front {
+      background: var(--spark-front-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+    }
+    .affirm-front::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,0.22) 48%, rgba(167,139,250,0.22) 52%, transparent 66%);
+      transform: translateX(-60%) rotate(14deg);
+      transition: transform 0.8s ease;
+      pointer-events: none;
+    }
+    .affirm-card:hover .affirm-front::after {
+      transform: translateX(65%) rotate(14deg);
+    }
+    .affirm-back {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      transform: rotateY(180deg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Holographic Wax Seal */
+    .wax-seal {
+      background: var(--wax-bg);
+      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.45), inset 0 2px 6px rgba(255,255,255,0.36);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      transition: transform 0.25s ease;
+    }
+    .wax-seal:hover { transform: scale(1.06); }
+    .wax-seal-spin { animation: spinSlow 24s linear infinite; }
+
+    .letter-sealed {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .mobile-nav {
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .tab-panel { animation: fadeUp 0.28s ease; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- APP SHELL -->
+  <div class="relative z-10 min-h-screen flex flex-col md:flex-row">
+    <!-- DESKTOP LEFT SIDEBAR -->
+    <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 md:fixed md:inset-y-0 md:left-0 p-5 border-r" style="background: var(--bg-sidebar); backdrop-filter: blur(22px); border-color: var(--border-soft);">
+      <div class="mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center wax-seal shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="brand-title-desktop" class="font-serif-ed text-2xl font-semibold leading-tight holo-text">2027 Sanctuary</h1>
+            <p class="text-[10px] tracking-[0.22em] uppercase" style="color: var(--text-muted);">Holographic Dashboard</p>
+          </div>
+        </div>
+        <p class="font-serif-ed italic text-sm mt-2.5" style="color: var(--text-secondary);">Soft power · steady growth · quiet magic</p>
+      </div>
+
+      <nav id="desktop-nav" class="flex-1 space-y-1.5" aria-label="Primary Navigation"></nav>
+
+      <!-- Sidebar Controls -->
+      <div class="pt-4 mt-4 border-t space-y-2.5" style="border-color: var(--border-soft);">
+        <button id="theme-toggle-desktop" class="w-full btn-ghost px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer">
+          <span class="flex items-center gap-2">
+            <span id="theme-icon-desktop">✦</span>
+            <span id="theme-label-desktop">Obsidian Prism</span>
+          </span>
+          <span style="color: var(--accent-aqua);">Switch</span>
+        </button>
+
+        <div class="flex items-center justify-between px-1 text-[11px]" style="color: var(--text-muted);">
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--status-ahead);"></span>
+            <span id="save-status-desktop">Auto-saved</span>
+          </span>
+          <span class="font-mono-num" id="save-time-desktop">Now</span>
+        </div>
+
+        <p class="text-center text-[10px] tracking-[0.24em] angel-numbers font-mono-num" style="color: var(--text-muted);">
+          111 · 444 · 777
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 md:ml-64 lg:ml-72 pb-28 md:pb-12 min-w-0">
+      <!-- Mobile Sticky Header -->
+      <header class="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b" style="background: var(--bg-sidebar); backdrop-filter: blur(22px); border-color: var(--border-soft);">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center wax-seal shrink-0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z"/></svg>
+          </div>
+          <div>
+            <div id="brand-title-mobile" class="font-serif-ed text-xl font-semibold leading-none holo-text">2027 Sanctuary</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase mt-0.5" style="color: var(--text-muted);">Dashboard</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="save-status-mobile" class="text-[10px] px-2.5 py-1 rounded-full font-mono-num" style="background: var(--status-ahead-bg); color: var(--status-ahead);">● Saved</span>
+          <button id="theme-toggle-mobile" class="btn-ghost p-2 text-xs leading-none cursor-pointer" aria-label="Toggle theme">✦</button>
+        </div>
+      </header>
+
+      <!-- Desktop Persistent Quick Strip -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-medium px-2.5 py-1 rounded-full" style="background: var(--holo-soft); border: 1px solid var(--border-soft); color: var(--text-secondary);" id="live-date-pill"></span>
+          <select id="global-preview-select" onchange="setPreviewDate(this.value)" class="sanctuary-input text-[11px] py-1.5 px-2.5 font-medium cursor-pointer" title="Time-travel to test Q1→Q4 rollover & 2028 vault unlocks">
+            <option value="live">Live Date (Today)</option>
+            <option value="2027-01-31">Preview: Jan 31, 2027 (Draft Jan)</option>
+            <option value="2027-03-15">Preview: Mar 15, 2027 (Late Q1)</option>
+            <option value="2027-04-10">Preview: Apr 10, 2027 (Q2 Rollover)</option>
+            <option value="2027-07-15">Preview: Jul 15, 2027 (Mid Q3)</option>
+            <option value="2027-10-15">Preview: Oct 15, 2027 (Q4)</option>
+            <option value="2027-12-31">Preview: Dec 31, 2027 (Year Finale)</option>
+            <option value="2028-01-02">Preview: Jan 2, 2028 (Unlock Vault)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCurrency()" class="btn-ghost px-2.5 py-1.5 text-[11px] font-mono-num cursor-pointer" id="currency-chip">EGP</button>
+          <button onclick="toggleMotion()" class="btn-ghost px-2.5 py-1.5 text-[11px] cursor-pointer" id="motion-chip">Motion: On</button>
+        </div>
+      </div>
+
+      <!-- Active Tab View -->
+      <div id="app-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6"></div>
+
+      <!-- Footer -->
+      <footer class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 text-center">
+        <p class="text-[10px] tracking-[0.28em] angel-numbers font-mono-num mb-1.5 holo-text">✦ 111 · 444 · 777 ✦</p>
+        <p class="text-xs" style="color: var(--text-muted);" id="footer-caption">2027 Holographic Sanctuary · Auto-saved privately in this browser</p>
+      </footer>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-nav px-1.5 py-2 flex items-center justify-around" aria-label="Mobile Navigation"></nav>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[92vw]"></div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(8px);">
+    <div id="modal-box" class="sanctuary-card prism-border w-full max-w-lg max-h-[88vh] overflow-y-auto p-6" style="background: var(--bg-card-elevated);"></div>
+  </div>
+
+  <input type="file" id="json-import-input" accept="application/json" class="hidden" />
+
+  <script>
+    /* ==========================================================================
+       2027 HOLOGRAPHIC SANCTUARY — PRIVACY-CLEAN STARTER EDITION
+       All personal details (name, email, birthdays, logs) stay strictly in your
+       browser's localStorage and are never baked into this public starter file.
+       ========================================================================== */
+
+    const STORAGE_KEY = 'sanctuary_2027_v2';
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const FULL_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const MONTH_DAYS_2027 = [31,28,31,30,31,30,31,31,30,31,30,31];
+    const QUARTERS = ['Q1','Q2','Q3','Q4'];
+
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Home', icon: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+      { id: 'goals', label: 'Goals', icon: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>' },
+      { id: 'habits', label: 'Habits', icon: '<path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/><path d="M9 21h6"/>' },
+      { id: 'fun', label: 'Dates & Fun', icon: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>' },
+      { id: 'reflect', label: 'Reflect', icon: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>' },
+      { id: 'backup', label: 'Backup', icon: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' }
+    ];
+
+    const DEFAULT_AFFIRMATIONS = [
+      { id: 'af1', cat: 'Quiet Confidence', text: 'I lead with calm clarity and protect my energy without guilt.' },
+      { id: 'af2', cat: 'Abundance', text: 'My money grows steadily while my life stays soft, intentional, and joyful.' },
+      { id: 'af3', cat: 'Peace & Energy', text: 'Rest is part of my rhythm; I never have to burn out to prove my worth.' },
+      { id: 'af4', cat: 'Body & Rest', text: 'Every glass of water and quiet walk tonight is a love letter to tomorrow’s me.' },
+      { id: 'af5', cat: 'Joy & Play', text: 'I give myself full permission to enjoy ordinary Tuesdays and slow café mornings.' },
+      { id: 'af6', cat: 'Abundance', text: 'Consistent 200-a-week steps compound into quiet financial freedom.' },
+      { id: 'af7', cat: 'Quiet Confidence', text: 'I outgrow spaces gracefully and welcome rooms where my sparkle is celebrated.' },
+      { id: 'af8', cat: 'Peace & Energy', text: 'Missing one day never erases my progress—I return gently, right where I am.' },
+      { id: 'af9', cat: 'Joy & Play', text: 'I deserve concerts, good coffee, sunset breezes, and plans made just for joy.' },
+      { id: 'af10', cat: 'Body & Rest', text: 'My nervous system knows it is safe to slow down and breathe deeply.' },
+      { id: 'af11', cat: 'Abundance', text: 'I pause before impulse buys because my future peace tastes sweeter than rush purchases.' },
+      { id: 'af12', cat: 'Quiet Confidence', text: 'My voice carries warmth, poise, and weight in every meeting and room I enter.' },
+      { id: 'af13', cat: 'Peace & Energy', text: 'What is meant for me arrives aligned, unforced, and right on time.' },
+      { id: 'af14', cat: 'Joy & Play', text: 'I am my own favorite company on solo movie nights and bookstore wanderings.' },
+      { id: 'af15', cat: 'Body & Rest', text: 'I listen to my body’s signals with kindness instead of harsh rules.' },
+      { id: 'af16', cat: 'Abundance', text: 'I trust myself to build wealth gently, intelligently, and on my own timeline.' },
+      { id: 'af17', cat: 'Quiet Confidence', text: 'Boundaries do not shrink my heart—they keep my energy luminous for the right people.' },
+      { id: 'af18', cat: 'Peace & Energy', text: 'Small aligned habits beat frantic perfection every single season.' },
+      { id: 'af19', cat: 'Joy & Play', text: 'Trying something brand new with zero pressure keeps my curiosity alive.' },
+      { id: 'af20', cat: 'Body & Rest', text: 'Deep sleep, nourished meals, and soft stretches anchor my sharpest self.' },
+      { id: 'af21', cat: 'Abundance', text: 'Every no-spend week strengthens my trust in my own discipline and ease.' },
+      { id: 'af22', cat: 'Quiet Confidence', text: 'I do not need to rush my becoming; 2027 unfolds beautifully in its own chapters.' },
+      { id: 'af23', cat: 'Peace & Energy', text: 'I release the urge to fix everything tonight and choose quiet presence instead.' },
+      { id: 'af24', cat: 'Joy & Play', text: 'I attract aligned friendships where laughter flows easily and effort is mutual.' },
+      { id: 'af25', cat: 'Body & Rest', text: 'Ten gentle minutes of resetting my space clears space inside my mind.' },
+      { id: 'af26', cat: 'Abundance', text: 'I invest in experiences, comfort, and security that still feel good months later.' },
+      { id: 'af27', cat: 'Quiet Confidence', text: 'I am capable, grounded, and allowed to take up radiant space.' },
+      { id: 'af28', cat: 'Peace & Energy', text: 'My 2027 pace is sustainable, kind, and unmistakably mine.' }
+    ];
+
+    const IDEA_LIBRARY = [
+      { title: 'Sell 10 Unused Pieces / Items', category: 'money', target: 10, unit: 'items', isCurrency: false, note: 'Declutter wardrobe & turn extras into savings.' },
+      { title: 'No-Spend Month Challenge', category: 'money', target: 1, unit: 'month', isCurrency: false, note: 'Try February — essentials only.' },
+      { title: '30-Day Wishlist Pauses', category: 'money', target: 24, unit: 'pauses', isCurrency: false, note: 'Wait 30 days before buying wants.' },
+      { title: 'Learn 10 Easy Dinners by Heart', category: 'health', target: 10, unit: 'dinners', isCurrency: false, note: 'Zero-stress weeknight rotation.' },
+      { title: 'Phone-Free Slow Sundays', category: 'health', target: 12, unit: 'Sundays', isCurrency: false, note: 'One unplugged day each month.' },
+      { title: 'Learn 100 New Words (Any Language)', category: 'growth', target: 100, unit: 'words', isCurrency: false, note: '25 playful words per quarter.' },
+      { title: 'Journal 3 Lines Nightly', category: 'growth', target: 260, unit: 'entries', isCurrency: false, note: 'Short, honest, pressure-free.' },
+      { title: 'Solo Museum or Gallery Afternoons', category: 'fun', target: 4, unit: 'visits', isCurrency: false, note: 'One unhurried afternoon each season.' },
+      { title: 'Creative Workshops (No Goal, Just Joy)', category: 'fun', target: 4, unit: 'classes', isCurrency: false, note: 'Pottery, florals, candle-making, or watercolor.' },
+      { title: 'Send Handwritten Appreciation Cards', category: 'people', target: 10, unit: 'cards', isCurrency: false, note: 'Any reason, just warmth.' }
+    ];
+
+    const QUESTIONS_2026 = [
+      'What moment in 2026 made you feel the most effortlessly like yourself?',
+      'Which small habit quietly made your days lighter?',
+      'What gave you real energy this year—and what gently drained it?',
+      'What is one thing you are proud of finishing, navigating, or starting?',
+      'Your favorite café, outing, or cozy evening memory of 2026?',
+      'A book, audiobook, film, or song that stayed with you this year?',
+      'What was your bravest boundary or decision in 2026?',
+      'Which person made 2026 feel warmer, safer, or funnier?',
+      'What worry turned out much smaller than you feared?',
+      'What did money teach you about freedom and comfort in 2026?',
+      'How did your relationship with rest, late nights, and energy shift?',
+      'A little adventure or outing from 2026 you still smile thinking about?',
+      'What are you ready to leave behind in 2026 with gratitude?',
+      'What surprised you most about your own calm resilience?',
+      'If 2026 were a chapter title, what would it be?',
+      'What soft hope are you carrying straight into January 2027?'
+    ];
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function getDefaultState() {
+      const monthlyReflections = {};
+      for (let i = 0; i < 12; i++) {
+        monthlyReflections[i] = {
+          worked: '',
+          didnt: '',
+          shift: '',
+          memory: '',
+          mood: 0,
+          sealed: false,
+          sealedAt: null,
+          syncedAt: null
+        };
+      }
+      const qReflections = {};
+      for (let q = 0; q < 4; q++) {
+        qReflections[q] = { worked: '', didnt: '', next: '', sealed: false };
+      }
+
+      return {
+        theme: 'dark',
+        currency: 'EGP',
+        displayName: '',
+        userEmail: '',
+        reduceMotion: false,
+        showAngelNumbers: true,
+        activeTab: 'home',
+        previewDate: 'live',
+        carryMode: 'strict',
+        demoLoaded: false,
+        appsScriptUrl: '',
+        lastSyncTime: null,
+        lastSaved: new Date().toISOString(),
+        pinnedAffirmationId: 'af1',
+        customAffirmations: [],
+        northStar: {
+          word: 'Radiance',
+          success: 'Feeling calm in my body, steady with my money, proud of how I lead, and delighted by my ordinary weeks.',
+          brave: 'Protecting my peace, investing 200 every week effortlessly, and saying yes to aligned new experiences.',
+          quit: 'All-or-nothing perfectionism and saying yes out of guilt.'
+        },
+        weeklyStreak: { count: 0, lastCheckInDate: null },
+        goals: [
+          // MONEY (Savings locked at 200/week = 10,400/yr + No-Spend Weeks)
+          {
+            id: 'g-savings', title: 'Weekly Automatic Savings (200 / week)', category: 'money',
+            target: 10400, unit: 'EGP', isCurrency: true, step: 200, paused: false,
+            note: '200 every week — quiet, automatic consistency that adds up to 10,400 by December.',
+            qBase: [2600, 2600, 2600, 2600], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-nospend', title: 'No-Spend Weeks', category: 'money',
+            target: 12, unit: 'weeks', isCurrency: false, step: 1, paused: false,
+            note: 'One week per month — essentials only, pause impulse carts & shopping hauls for 7 days.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-moneydate', title: 'Monthly Money Dates & Subscription Check', category: 'money',
+            target: 12, unit: 'dates', isCurrency: false, step: 1, paused: false,
+            note: 'Once a month: check spending, celebrate progress, review your 30-day wishlist, cancel unused apps.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-wishlist', title: '30-Day Wishlist Cooling Pauses', category: 'money',
+            target: 24, unit: 'pauses', isCurrency: false, step: 1, paused: false,
+            note: 'Wait 30 days on wants before checking out — keep what still sparks joy.',
+            qBase: [6, 6, 6, 6], monthly: Array(12).fill(0)
+          },
+
+          // HEALTH (MENTAL & PHYSICAL)
+          {
+            id: 'g-walk', title: '20-Min Walks (Post-Dinner or Reset)', category: 'health',
+            target: 156, unit: 'walks', isCurrency: false, step: 1, paused: false,
+            note: '3 times a week — flexible around your work schedule & energy.',
+            qBase: [39, 39, 39, 39], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-breath', title: '5-Min Breathwork / Meditation', category: 'health',
+            target: 156, unit: 'sessions', isCurrency: false, step: 1, paused: false,
+            note: '3 times a week — use the built-in holographic timer in Habits.',
+            qBase: [39, 39, 39, 39], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-reset', title: '10-Minute Evening Reset', category: 'health',
+            target: 260, unit: 'resets', isCurrency: false, step: 1, paused: false,
+            note: '5 nights a week — tidy one small zone + wind down with water before bed.',
+            qBase: [65, 65, 65, 65], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-water', title: 'Water Before Coffee + 1 Veggie Days', category: 'health',
+            target: 312, unit: 'days', isCurrency: false, step: 1, paused: false,
+            note: '6 days a week — hydrate first (plain or infused) and add one simple vegetable.',
+            qBase: [78, 78, 78, 78], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-wellness', title: 'Wellness Checkpoints (Dentist & Slow Sundays)', category: 'health',
+            target: 4, unit: 'resets', isCurrency: false, step: 1, paused: false,
+            note: 'Once a season — book the dentist, unplug for a full rest day, check your energy.',
+            qBase: [1, 1, 1, 1], monthly: Array(12).fill(0)
+          },
+
+          // PERSONAL GROWTH
+          {
+            id: 'g-books', title: 'Books & Audiobooks Finished', category: 'growth',
+            target: 12, unit: 'books', isCurrency: false, step: 1, paused: false,
+            note: 'One book or audiobook a month — fiction, romance, mystery, or growth.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-journal', title: '3-Line Nightly Journal Check-Ins', category: 'growth',
+            target: 260, unit: 'entries', isCurrency: false, step: 1, paused: false,
+            note: '5 nights a week — capture 3 honest lines, zero pressure for pages.',
+            qBase: [65, 65, 65, 65], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-skill', title: 'Fun Skill or Course Milestones', category: 'growth',
+            target: 4, unit: 'milestones', isCurrency: false, step: 1, paused: false,
+            note: 'Pick just ONE joyful skill or creative course for 2027 (one milestone per quarter).',
+            qBase: [1, 1, 1, 1], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-declutter', title: 'Seasonal Digital Declutter', category: 'growth',
+            target: 4, unit: 'cleans', isCurrency: false, step: 1, paused: false,
+            note: 'Once a quarter — clear screenshots, unused apps, inbox noise, and old tabs.',
+            qBase: [1, 1, 1, 1], monthly: Array(12).fill(0)
+          },
+
+          // FUN
+          {
+            id: 'g-solo-cafe', title: 'Solo Café & Reading Dates', category: 'fun',
+            target: 12, unit: 'dates', isCurrency: false, step: 1, paused: false,
+            note: 'One café morning or afternoon a month with a book, audiobook, or journal.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-cinema', title: 'Intentional Cinema & Cozy Movie Nights', category: 'fun',
+            target: 24, unit: 'movies', isCurrency: false, step: 1, paused: false,
+            note: 'Two a month — big-screen dates with popcorn or cozy curated nights at home.',
+            qBase: [6, 6, 6, 6], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-concerts', title: 'Live Music, Gallery & New Creative Outings', category: 'fun',
+            target: 4, unit: 'outings', isCurrency: false, step: 1, paused: false,
+            note: 'Once a season — discover a fresh concert night, gallery, pottery workshop, or candle-making class.',
+            qBase: [1, 1, 1, 1], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-recipes', title: 'New Simple Cozy Recipes', category: 'fun',
+            target: 12, unit: 'recipes', isCurrency: false, step: 1, paused: false,
+            note: 'One new simple meal or dessert a month to add to your favorite rotation.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-adventures', title: 'Little Adventures & Firsts', category: 'fun',
+            target: 12, unit: 'firsts', isCurrency: false, step: 1, paused: false,
+            note: 'One fresh experience per month — sunrise on purpose, train day trip, spring picnic, beach gelato.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+
+          // PEOPLE
+          {
+            id: 'g-friend-date', title: 'Monthly Friend Dates (Aligned Circle)', category: 'people',
+            target: 12, unit: 'dates', isCurrency: false, step: 1, paused: false,
+            note: 'Coffee, movie, or dinner once a month with friends who feel easy and genuine.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-gatherings', title: 'Seasonal Game Nights & Cozy Dinners', category: 'people',
+            target: 4, unit: 'nights', isCurrency: false, step: 1, paused: false,
+            note: 'Once a season — host a cozy dinner, dessert game night, or a February “party for no reason”.',
+            qBase: [1, 1, 1, 1], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-family', title: 'Family & Loved Ones Check-Ins', category: 'people',
+            target: 24, unit: 'calls', isCurrency: false, step: 1, paused: false,
+            note: 'Twice a month — unhurried calls or visits with grandma and loved ones.',
+            qBase: [6, 6, 6, 6], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-notes', title: 'Handwritten Cards & Thoughtful Voice Notes', category: 'people',
+            target: 12, unit: 'notes', isCurrency: false, step: 1, paused: false,
+            note: 'One a month — birthdays, gratitude, or saying “I appreciate you” out loud.',
+            qBase: [3, 3, 3, 3], monthly: Array(12).fill(0)
+          },
+          {
+            id: 'g-community', title: 'Try One New Community Space & Friends Trip', category: 'people',
+            target: 2, unit: 'milestones', isCurrency: false, step: 1, paused: false,
+            note: 'Join a fun class/book club to meet aligned people + pick dates for one getaway or day trip.',
+            qBase: [1, 0, 1, 0], monthly: Array(12).fill(0)
+          }
+        ],
+        wishlist: [
+          { id: 'w1', name: 'New signature scent / fragrance sample set', price: 950, dateAdded: '2026-12-18', status: 'waiting' },
+          { id: 'w2', name: 'Soft satin loungewear / cozy reading lamp', price: 1400, dateAdded: '2026-12-22', status: 'waiting' }
+        ],
+        subscriptions: [
+          { id: 's1', name: 'Music Streaming', cost: 120, keep: true },
+          { id: 's2', name: 'Unused Streaming or App Trial', cost: 180, keep: false },
+          { id: 's3', name: 'Delivery / Ride Pass', cost: 100, keep: true }
+        ],
+        habits: [
+          { id: 'h1', label: 'Water / infused water before coffee', pinned: true, checks: {} },
+          { id: 'h2', label: '10 pages of a real book (or audiobook chapter)', pinned: true, checks: {} },
+          { id: 'h3', label: '3-line journal check-in', pinned: true, checks: {} },
+          { id: 'h4', label: '20-minute walk', pinned: false, checks: {} },
+          { id: 'h5', label: 'One vegetable a day', pinned: false, checks: {} },
+          { id: 'h6', label: '10-minute evening reset', pinned: false, checks: {} },
+          { id: 'h7', label: 'Plan tomorrow’s top 3', pinned: false, checks: {} },
+          { id: 'h8', label: 'Phone away from bed (real alarm)', pinned: false, checks: {} }
+        ],
+        tomorrowPlan: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+        moodLog: {},
+        monthlyDates: [
+          { month: 'Jan', title: 'Slow breakfast at a new café', done: false, date: '', note: '', stars: 0 },
+          { month: 'Feb', title: 'Buy yourself flowers', done: false, date: '', note: '', stars: 0 },
+          { month: 'Mar', title: 'Movie at the cinema, alone, with snacks', done: false, date: '', note: '', stars: 0 },
+          { month: 'Apr', title: 'Long walk with no phone', done: false, date: '', note: '', stars: 0 },
+          { month: 'May', title: 'Museum or art gallery afternoon', done: false, date: '', note: '', stars: 0 },
+          { month: 'Jun', title: 'Sunset picnic with favorite snacks', done: false, date: '', note: '', stars: 0 },
+          { month: 'Jul', title: 'Swim, then ice cream', done: false, date: '', note: '', stars: 0 },
+          { month: 'Aug', title: 'Bookstore and a coffee', done: false, date: '', note: '', stars: 0 },
+          { month: 'Sep', title: 'Try a brand-new creative or movement class', done: false, date: '', note: '', stars: 0 },
+          { month: 'Oct', title: 'Cozy home spa & face mask night', done: false, date: '', note: '', stars: 0 },
+          { month: 'Nov', title: 'Fancy dinner for one', done: false, date: '', note: '', stars: 0 },
+          { month: 'Dec', title: 'Night drive to see the lights', done: false, date: '', note: '', stars: 0 }
+        ],
+        adventures: [
+          { id: 'a1', title: 'Watch a sunrise on purpose', done: false },
+          { id: 'a2', title: 'Day trip by train (under 2 hrs)', done: false },
+          { id: 'a3', title: 'Discover a fresh live music / indie concert', done: false },
+          { id: 'a4', title: 'First warm-day spring picnic', done: false },
+          { id: 'a5', title: 'Hands-on hobby workshop (no goal, just joy)', done: false },
+          { id: 'a6', title: 'Fragrance layering / scent-tasting afternoon', done: false },
+          { id: 'a7', title: 'Party for no reason in February', done: false },
+          { id: 'a8', title: 'Plan a cozy friends getaway / day trip', done: false },
+          { id: 'a9', title: 'Host one homemade dinner or dessert night', done: false },
+          { id: 'a10', title: 'Cozy reading corner glow-up', done: false },
+          { id: 'a11', title: 'Try a new movement class (Pilates / dance)', done: false },
+          { id: 'a12', title: 'Frame favorite printed photos + keep 1 plant alive', done: false }
+        ],
+        shelf: [
+          { id: 'sh1', title: 'Next cozy romance or thriller audiobook', type: 'Audiobook', status: 'Planned' },
+          { id: 'sh2', title: 'Solo big-screen release (with caramel popcorn)', type: 'Movie', status: 'Planned' },
+          { id: 'sh3', title: 'A real-page novel for solo café dates', type: 'Book', status: 'Planned' }
+        ],
+        reminders: [
+          { id: 'r1', title: 'Sunday 10-Min Check-In', date: '2027-01-03', recur: 'Weekly', tag: 'Ritual' },
+          { id: 'r2', title: 'Monthly Money Date', date: '2027-01-01', recur: 'Monthly (1st)', tag: 'Money' },
+          { id: 'r3', title: 'January Subscription Audit', date: '2027-01-10', recur: 'Annual', tag: 'Money' },
+          { id: 'r4', title: 'No-Spend Week', date: '2027-01-18', recur: 'Monthly', tag: 'Money' },
+          { id: 'r5', title: 'First-Friday Friend Dinner', date: '2027-01-08', recur: 'Monthly', tag: 'People' },
+          { id: 'r6', title: 'Weekend With No Plans', date: '2027-01-23', recur: 'Monthly', tag: 'Rest' },
+          { id: 'r7', title: 'Dentist Check-Up', date: '2027-03-15', recur: 'Annual', tag: 'Health' },
+          { id: 'r8', title: 'Seasonal Digital Declutter', date: '2027-04-01', recur: 'Seasonal', tag: 'Growth' },
+          { id: 'r9', title: 'Next Year’s Gift Budget Date', date: '2027-11-01', recur: 'Annual', tag: 'Money' }
+        ],
+        reflections: {
+          monthly: monthlyReflections,
+          quarterly: qReflections,
+          letter: '',
+          letterSealed: false,
+          letterSendDate: '2028-01-01',
+          letterSealedAt: null,
+          q2026: Array(16).fill('')
+        }
+      };
+    }
+
+    let state = loadState();
+    let affirmIndex = 0;
+    let affirmFlipped = true;
+    let affirmCat = 'All';
+    let goalFilter = 'all';
+    let expandedGoals = {};
+    let showMonthlyForGoal = {};
+    let moneySubPanel = null; // null | 'wishlist' | 'subs'
+    let showAllHabits = false;
+    let activeReflectSubTab = 'monthly'; // 'monthly' | 'quarterly' | 'letter' | 'q2026' | 'engine'
+    let activeReflectMonth = 0;
+    let activeReflectQuarter = 0;
+    let activeQ2026Index = 0;
+
+    // Timer state
+    let timerSeconds = 600;
+    let timerTotal = 600;
+    let timerInterval = null;
+    let timerRunning = false;
+    let timerLabel = '10-Min Evening Reset';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          northStar: { ...def.northStar, ...(parsed.northStar || {}) },
+          weeklyStreak: { ...def.weeklyStreak, ...(parsed.weeklyStreak || {}) },
+          reflections: {
+            ...def.reflections,
+            ...(parsed.reflections || {}),
+            monthly: { ...def.reflections.monthly, ...((parsed.reflections && parsed.reflections.monthly) || {}) },
+            quarterly: { ...def.reflections.quarterly, ...((parsed.reflections && parsed.reflections.quarterly) || {}) }
+          }
+        };
+      } catch (err) {
+        console.warn('Load state fallback:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        state.lastSaved = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveIndicator();
+      } catch (err) {
+        console.warn('Save failed:', err);
+      }
+    }
+
+    function updateSaveIndicator() {
+      const t = new Date(state.lastSaved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const d = document.getElementById('save-time-desktop');
+      const m = document.getElementById('save-status-mobile');
+      if (d) d.textContent = t;
+      if (m) m.textContent = '● ' + t;
+    }
+
+    function getEffectiveNow() {
+      if (state.previewDate && state.previewDate !== 'live') {
+        return new Date(state.previewDate + 'T12:00:00');
+      }
+      return new Date();
+    }
+
+    function todayISO() {
+      const d = getEffectiveNow();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    function getBrandTitle() {
+      const nm = (state.displayName || '').trim();
+      return nm ? nm + ' · 2027' : '2027 Sanctuary';
+    }
+
+    function formatDisplayUnit(g) {
+      return g.isCurrency ? state.currency : g.unit;
+    }
+
+    function fmtNum(n, unit) {
+      const val = Number(n) || 0;
+      const str = Math.abs(val) >= 100
+        ? Math.round(val).toLocaleString()
+        : (Number.isInteger(val) ? String(val) : val.toFixed(1));
+      return unit ? str + ' ' + unit : str;
+    }
+
+    function copyToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(msg || 'Copied to clipboard!', '✦');
+        } else {
+          showToast('Select text manually to copy.', '!');
+        }
+      } catch (e) {
+        showToast('Could not copy automatically.', '!');
+      }
+    }
+
+    function showToast(msg, icon) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-xl prism-border';
+      el.style.cssText = 'background: var(--bg-card-elevated); color: var(--text-primary); backdrop-filter: blur(18px); animation: fadeUp 0.24s ease;';
+      el.innerHTML = '<span class="holo-text font-bold">' + escapeHtml(icon || '✦') + '</span><span>' + escapeHtml(msg) + '</span>';
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 320);
+      }, 2800);
+    }
+
+    /* Holographic Sparkle Confetti */
+    function launchConfetti() {
+      if (state.reduceMotion) return;
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f472b6', '#a78bfa', '#38bdf8', '#5eead4', '#f5d0fe', '#fde68a'];
+      const particles = Array.from({ length: 56 }, () => ({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -Math.random() * 11 - 3,
+        size: Math.random() * 5.5 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12
+      }));
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25;
+          p.life -= 0.015;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        frame++;
+        if (alive && frame < 120) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.9);
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       CARRY-FORWARD & PACING MATH ENGINE
+       ========================================================================== */
+    function getGoalQuarterActuals(g) {
+      const m = g.monthly || Array(12).fill(0);
+      return [
+        (Number(m[0]) || 0) + (Number(m[1]) || 0) + (Number(m[2]) || 0),
+        (Number(m[3]) || 0) + (Number(m[4]) || 0) + (Number(m[5]) || 0),
+        (Number(m[6]) || 0) + (Number(m[7]) || 0) + (Number(m[8]) || 0),
+        (Number(m[9]) || 0) + (Number(m[10]) || 0) + (Number(m[11]) || 0)
+      ];
+    }
+
+    function computeGoalCascade(goal) {
+      const now = getEffectiveNow();
+      const year = now.getFullYear();
+      const isBefore2027 = year < 2027;
+      const isAfter2027 = year > 2027;
+      const currentQIdx = isBefore2027 ? 0 : isAfter2027 ? 3 : Math.floor(now.getMonth() / 3);
+
+      const qActuals = getGoalQuarterActuals(goal);
+      const totalActual = qActuals.reduce((a, b) => a + b, 0);
+      const base = (goal.qBase && goal.qBase.length === 4)
+        ? goal.qBase
+        : [goal.target / 4, goal.target / 4, goal.target / 4, goal.target / 4];
+
+      let carryIn = 0;
+      const quarters = [];
+
+      for (let i = 0; i < 4; i++) {
+        const qBase = Number(base[i]) || 0;
+        let qCarryIn = 0;
+        let qEffective = qBase;
+
+        if (state.carryMode === 'strict') {
+          qCarryIn = carryIn;
+          qEffective = qBase + qCarryIn;
+        } else {
+          if (i >= currentQIdx) {
+            const remQs = 4 - currentQIdx;
+            const prevActual = qActuals.slice(0, currentQIdx).reduce((a, b) => a + b, 0);
+            const needed = Math.max(0, goal.target - prevActual);
+            qEffective = needed / remQs;
+            qCarryIn = Math.max(0, qEffective - qBase);
+          }
+        }
+
+        const actual = qActuals[i];
+        const shortfall = Math.max(0, qEffective - actual);
+        const surplus = Math.max(0, actual - qEffective);
+        const carryOut = state.carryMode === 'strict' ? shortfall : 0;
+
+        let status = 'Upcoming';
+        let badgeClass = 'badge-onpace';
+        if (actual >= qEffective && qEffective > 0) {
+          status = surplus > 0 ? 'Ahead' : 'Complete';
+          badgeClass = surplus > 0 ? 'badge-ahead' : 'badge-done';
+        } else if (i < currentQIdx && !isBefore2027) {
+          status = actual >= qEffective * 0.7 ? 'Behind' : 'At Risk';
+          badgeClass = actual >= qEffective * 0.7 ? 'badge-behind' : 'badge-risk';
+        } else if (i === currentQIdx && !isBefore2027) {
+          const qStart = new Date(2027, i * 3, 1);
+          const qEnd = new Date(2027, i * 3 + 3, 1);
+          const frac = Math.min(1, Math.max(0.05, (now - qStart) / (qEnd - qStart)));
+          const ratio = qEffective > 0 ? actual / (qEffective * frac) : 1;
+          if (ratio >= 1.05) { status = 'Ahead'; badgeClass = 'badge-ahead'; }
+          else if (ratio >= 0.85) { status = 'On Pace'; badgeClass = 'badge-onpace'; }
+          else if (ratio >= 0.55) { status = 'Behind'; badgeClass = 'badge-behind'; }
+          else { status = 'At Risk'; badgeClass = 'badge-risk'; }
+        } else if (qEffective === 0) {
+          status = 'Rest Qtr';
+          badgeClass = 'badge-onpace';
+        }
+
+        quarters.push({ q: QUARTERS[i], base: qBase, carryIn: qCarryIn, effective: qEffective, actual, carryOut, surplus, status, badgeClass });
+        carryIn = carryOut;
+      }
+
+      const qEnd = new Date(2027, currentQIdx * 3 + 3, 1);
+      const daysLeftInQ = isBefore2027 ? 90 : Math.max(1, Math.ceil((qEnd - now) / 86400000));
+      const weeksLeftInQ = Math.max(1, daysLeftInQ / 7);
+      const monthsLeftInQ = Math.max(1, daysLeftInQ / 30);
+      const remInQ = Math.max(0, quarters[currentQIdx].effective - quarters[currentQIdx].actual);
+      const pct = goal.target > 0 ? Math.min(100, (totalActual / goal.target) * 100) : 0;
+
+      let yearStatus = 'Ready';
+      let yearBadge = 'badge-onpace';
+      if (totalActual >= goal.target && goal.target > 0) {
+        yearStatus = 'Complete'; yearBadge = 'badge-done';
+      } else if (isBefore2027) {
+        yearStatus = totalActual > 0 ? 'Ahead' : 'On Pace';
+        yearBadge = totalActual > 0 ? 'badge-ahead' : 'badge-onpace';
+      } else {
+        const yFrac = Math.min(1, Math.max(0.02, (now - new Date(2027, 0, 1)) / (new Date(2028, 0, 1) - new Date(2027, 0, 1))));
+        const ratio = goal.target > 0 ? totalActual / (goal.target * yFrac) : 1;
+        if (ratio >= 1.05) { yearStatus = 'Ahead'; yearBadge = 'badge-ahead'; }
+        else if (ratio >= 0.85) { yearStatus = 'On Pace'; yearBadge = 'badge-onpace'; }
+        else if (ratio >= 0.55) { yearStatus = 'Behind'; yearBadge = 'badge-behind'; }
+        else { yearStatus = 'At Risk'; yearBadge = 'badge-risk'; }
+      }
+
+      return {
+        totalActual,
+        remainingAnnual: Math.max(0, goal.target - totalActual),
+        pct,
+        quarters,
+        currentQIdx,
+        yearStatus,
+        yearBadge,
+        perMonthNeeded: remInQ / monthsLeftInQ,
+        perWeekNeeded: remInQ / weeksLeftInQ,
+        perDayNeeded: remInQ / daysLeftInQ,
+        daysLeftInQ
+      };
+    }
+
+    function getPillarStats(cat) {
+      const gs = state.goals.filter(g => g.category === cat && !g.paused);
+      if (!gs.length) return { pct: 0, status: 'On Pace', badge: 'badge-onpace', count: 0 };
+      const avg = Math.round(gs.reduce((acc, g) => acc + computeGoalCascade(g).pct, 0) / gs.length);
+      const now = getEffectiveNow();
+      if (avg >= 100) return { pct: 100, status: 'Complete', badge: 'badge-done', count: gs.length };
+      if (now.getFullYear() < 2027) return { pct: avg, status: avg > 0 ? 'Ahead' : 'On Pace', badge: avg > 0 ? 'badge-ahead' : 'badge-onpace', count: gs.length };
+      const yFrac = Math.min(1, Math.max(0.02, (now - new Date(2027, 0, 1)) / (new Date(2028, 0, 1) - new Date(2027, 0, 1))));
+      const ratio = (avg / 100) / yFrac;
+      if (ratio >= 1.05) return { pct: avg, status: 'Ahead', badge: 'badge-ahead', count: gs.length };
+      if (ratio >= 0.85) return { pct: avg, status: 'On Pace', badge: 'badge-onpace', count: gs.length };
+      if (ratio >= 0.55) return { pct: avg, status: 'Behind', badge: 'badge-behind', count: gs.length };
+      return { pct: avg, status: 'At Risk', badge: 'badge-risk', count: gs.length };
+    }
+
+    function allAffirmations() {
+      return [...(state.customAffirmations || []), ...DEFAULT_AFFIRMATIONS];
+    }
+
+    function filteredAffirmations() {
+      const all = allAffirmations();
+      return affirmCat === 'All' ? all : all.filter(a => a.cat === affirmCat);
+    }
+
+    /* ==========================================================================
+       THEME, NAV & TOP STRIP CONTROLS
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.body.classList.toggle('reduce-motion', !!state.reduceMotion);
+      const isDark = state.theme === 'dark';
+      const label = isDark ? 'Obsidian Prism' : 'Opal Pearl';
+      const icon = isDark ? '✦' : '✿';
+      const brand = getBrandTitle();
+
+      document.title = brand;
+      const bd = document.getElementById('brand-title-desktop');
+      const bm = document.getElementById('brand-title-mobile');
+      const fc = document.getElementById('footer-caption');
+      if (bd) bd.textContent = brand;
+      if (bm) bm.textContent = brand;
+      if (fc) fc.textContent = brand + ' · Holographic Sanctuary · Auto-saved privately in this browser';
+
+      const dl = document.getElementById('theme-label-desktop');
+      const di = document.getElementById('theme-icon-desktop');
+      const tm = document.getElementById('theme-toggle-mobile');
+      if (dl) dl.textContent = label;
+      if (di) di.textContent = icon;
+      if (tm) tm.textContent = icon;
+
+      const mc = document.getElementById('motion-chip');
+      if (mc) mc.textContent = state.reduceMotion ? 'Motion: Calm' : 'Motion: On';
+      const cc = document.getElementById('currency-chip');
+      if (cc) cc.textContent = state.currency;
+      const ps = document.getElementById('global-preview-select');
+      if (ps) ps.value = state.previewDate || 'live';
+
+      const pill = document.getElementById('live-date-pill');
+      if (pill) {
+        const d = getEffectiveNow();
+        const opts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+        pill.textContent = (state.previewDate === 'live' ? '✦ ' : '⏱ Preview: ') + d.toLocaleDateString('en-US', opts);
+      }
+
+      document.querySelectorAll('.angel-numbers').forEach(el => {
+        el.style.display = state.showAngelNumbers ? '' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); saveState();
+      showToast(state.theme === 'dark' ? 'Obsidian Prism activated' : 'Opal Pearl activated', '✦');
+      if (state.activeTab === 'home') renderActiveTab();
+    }
+    function toggleCurrency() {
+      state.currency = state.currency === 'EGP' ? 'USD' : 'EGP';
+      applyTheme(); saveState(); renderActiveTab();
+      showToast('Currency set to ' + state.currency, '✦');
+    }
+    function toggleMotion() {
+      state.reduceMotion = !state.reduceMotion;
+      applyTheme(); saveState();
+    }
+    function setPreviewDate(val) {
+      state.previewDate = val;
+      applyTheme(); saveState(); renderActiveTab();
+      showToast(val === 'live' ? 'Back to live date' : 'Previewing ' + val, '⏱');
+    }
+
+    function renderNav() {
+      const dNav = document.getElementById('desktop-nav');
+      const mNav = document.getElementById('mobile-nav');
+      if (dNav) {
+        dNav.innerHTML = NAV_ITEMS.map(item => `
+          <button onclick="switchTab('${item.id}')" class="nav-item ${state.activeTab === item.id ? 'active' : ''} w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium cursor-pointer text-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span>${item.label}</span>
+          </button>
+        `).join('');
+      }
+      if (mNav) {
+        mNav.innerHTML = NAV_ITEMS.map(item => `
+          <button onclick="switchTab('${item.id}')" class="nav-item ${state.activeTab === item.id ? 'active' : ''} flex flex-col items-center justify-center gap-1 px-2 py-1.5 min-w-[52px] text-[10px] font-medium cursor-pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span class="truncate max-w-[56px]">${item.label.split(' ')[0]}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function switchTab(id) {
+      state.activeTab = id;
+      saveState(); renderNav(); renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderActiveTab() {
+      const el = document.getElementById('app-content');
+      if (!el) return;
+      if (state.activeTab === 'home') el.innerHTML = renderHomeTab();
+      else if (state.activeTab === 'goals') el.innerHTML = renderGoalsTab();
+      else if (state.activeTab === 'habits') el.innerHTML = renderHabitsTab();
+      else if (state.activeTab === 'fun') el.innerHTML = renderFunTab();
+      else if (state.activeTab === 'reflect') el.innerHTML = renderReflectTab();
+      else if (state.activeTab === 'backup') el.innerHTML = renderBackupTab();
+
+      if (state.activeTab === 'home') updateCountdownDOM();
+      if (state.activeTab === 'habits') updateTimerDOM();
+    }
+
+    /* ==========================================================================
+       TAB 1: HOME (COUNTDOWN, DAILY AFFIRMATION FLIP CARD, 5 PILLARS)
+       ========================================================================== */
+    function getGreeting() {
+      const h = new Date().getHours();
+      const nm = (state.displayName || '').trim();
+      const tail = nm ? ', ' + escapeHtml(nm) : '';
+      if (h < 5) return 'Soft late hours' + tail;
+      if (h < 12) return 'Good morning' + tail;
+      if (h < 17) return 'Good afternoon' + tail;
+      return 'Good evening' + tail;
+    }
+
+    function holoRing(pct, idSuffix) {
+      const r = 32, c = 2 * Math.PI * r;
+      const offset = c - (Math.min(100, Math.max(0, pct)) / 100) * c;
+      const gId = 'hring-' + idSuffix;
+      return `
+        <svg width="80" height="80" viewBox="0 0 80 80" class="shrink-0">
+          <defs>
+            <linearGradient id="${gId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f472b6"/>
+              <stop offset="50%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--border-soft)" stroke-width="6"/>
+          <circle cx="40" cy="40" r="${r}" fill="none" stroke="url(#${gId})" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}"
+            transform="rotate(-90 40 40)" style="transition: stroke-dashoffset 0.65s ease;"/>
+          <text x="40" y="45" text-anchor="middle" fill="var(--text-primary)" class="font-mono-num" font-size="14" font-weight="600">${pct}%</text>
+        </svg>`;
+    }
+
+    function renderHomeTab() {
+      const pillars = [
+        { id: 'money', label: 'Money', stats: getPillarStats('money') },
+        { id: 'health', label: 'Health', stats: getPillarStats('health') },
+        { id: 'growth', label: 'Growth', stats: getPillarStats('growth') },
+        { id: 'fun', label: 'Fun', stats: getPillarStats('fun') },
+        { id: 'people', label: 'People', stats: getPillarStats('people') }
+      ];
+      const overallPct = Math.round(pillars.reduce((a, b) => a + b.stats.pct, 0) / pillars.length);
+
+      const savGoal = state.goals.find(g => g.id === 'g-savings');
+      const savDone = savGoal ? computeGoalCascade(savGoal).totalActual : 0;
+      const noSpend = state.goals.find(g => g.id === 'g-nospend');
+      const noSpendDone = noSpend ? computeGoalCascade(noSpend).totalActual : 0;
+      const booksGoal = state.goals.find(g => g.id === 'g-books');
+      const booksDone = booksGoal ? computeGoalCascade(booksGoal).totalActual : 0;
+      const datesDone = state.monthlyDates.filter(d => d.done).length;
+
+      const list = filteredAffirmations();
+      const aff = list[affirmIndex % list.length] || DEFAULT_AFFIRMATIONS[0];
+      const cats = ['All', 'Quiet Confidence', 'Abundance', 'Peace & Energy', 'Body & Rest', 'Joy & Play'];
+      const isPinned = state.pinnedAffirmationId === aff.id;
+      const sealedCount = Object.values(state.reflections.monthly).filter(m => m && m.sealed).length;
+      const tISO = todayISO();
+      const coreHabits = state.habits.filter(h => h.pinned).slice(0, 3);
+
+      return `
+        <div class="tab-panel space-y-6">
+          <!-- Hero Holographic Countdown Card -->
+          <section class="sanctuary-card prism-border p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="space-y-2.5 max-w-xl">
+              <p class="text-[10px] tracking-[0.26em] uppercase font-mono-num holo-text font-semibold">
+                ${state.previewDate === 'live' ? '2027 Holographic Sanctuary' : 'Time-Travel Preview · ' + state.previewDate}
+              </p>
+              <h2 class="font-serif-ed text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
+                ${getGreeting()} <span class="holo-text">✦</span>
+              </h2>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                No overwhelm, no pressure. Three gentle habits, steady <strong class="font-mono-num" style="color: var(--text-primary);">200 ${state.currency}/wk</strong> savings, real joy, and monthly capsules sealed for your 2028 self.
+              </p>
+            </div>
+            <div id="countdown-widget" class="rounded-2xl p-4 sm:p-5 border min-w-[260px]" style="background: var(--bg-input); border-color: var(--border-strong);"></div>
+          </section>
+
+          <!-- Snapshot Strip -->
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="sanctuary-card p-4">
+              <div class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">Overall 2027</div>
+              <div class="font-mono-num text-2xl font-semibold mt-1 holo-text">${overallPct}%</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">5 life pillars</div>
+            </div>
+            <div class="sanctuary-card p-4">
+              <div class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">Weekly Savings</div>
+              <div class="font-mono-num text-xl sm:text-2xl font-semibold mt-1">${Math.round(savDone).toLocaleString()}</div>
+              <div class="text-[11px] mt-0.5 font-mono-num" style="color: var(--text-secondary);">/ 10,400 ${state.currency}</div>
+            </div>
+            <div class="sanctuary-card p-4">
+              <div class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">No-Spend Weeks</div>
+              <div class="font-mono-num text-2xl font-semibold mt-1">${noSpendDone}<span class="text-sm font-normal" style="color: var(--text-muted);"> / 12</span></div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">${booksDone} books · ${datesDone}/12 dates</div>
+            </div>
+            <div class="sanctuary-card p-4">
+              <div class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">2028 Email Vault</div>
+              <div class="font-mono-num text-2xl font-semibold mt-1">${sealedCount}<span class="text-sm font-normal" style="color: var(--text-muted);"> / 12</span></div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">Months sealed</div>
+            </div>
+          </section>
+
+          <!-- Daily Affirmation Holographic Flip Card + Core Habits + Weekly Streak -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Daily Affirmation Card (7 cols) -->
+            <div class="sanctuary-card prism-border p-5 sm:p-6 lg:col-span-7 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] tracking-[0.22em] uppercase holo-text font-semibold">Daily Affirmation</span>
+                  <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold">Your 2027 Affirmation Card</h3>
+                </div>
+                <button onclick="openAddAffirmationModal()" class="btn-ghost px-3 py-1.5 text-[11px] cursor-pointer">+ Add Mine</button>
+              </div>
+
+              <!-- Category Filter Pills -->
+              <div class="flex flex-wrap gap-1.5">
+                ${cats.map(c => `
+                  <button onclick="setAffirmCategory('${c}')" class="px-2.5 py-1 rounded-full text-[11px] cursor-pointer border transition"
+                    style="background: ${affirmCat === c ? 'var(--holo-soft)' : 'transparent'}; border-color: ${affirmCat === c ? 'var(--border-strong)' : 'var(--border-soft)'}; color: ${affirmCat === c ? 'var(--text-primary)' : 'var(--text-muted)'};">
+                    ${c}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- 3D Flip Card -->
+              <div class="affirm-scene" onclick="flipAffirmCard()">
+                <div class="affirm-card ${affirmFlipped ? 'is-flipped' : ''}">
+                  <div class="affirm-face affirm-front">
+                    <span class="text-2xl mb-2 holo-text">✦</span>
+                    <p class="font-serif-ed text-2xl tracking-wide">Tap to reveal today’s affirmation</p>
+                    <p class="text-[10px] mt-2 tracking-[0.24em] uppercase font-mono-num" style="color: var(--text-muted);">Holographic Sanctuary · 2027</p>
+                  </div>
+                  <div class="affirm-face affirm-back prism-border">
+                    <span class="text-[10px] uppercase tracking-[0.22em] mb-3 px-2.5 py-0.5 rounded-full" style="background: var(--holo-soft); color: var(--accent-lavender); border: 1px solid var(--border-soft);">${escapeHtml(aff.cat)}</span>
+                    <p class="font-serif-ed italic text-2xl sm:text-3xl leading-snug max-w-md" style="color: var(--text-primary);">“${escapeHtml(aff.text)}”</p>
+                    <span class="text-[10px] mt-4" style="color: var(--text-muted);">Tap card to flip · ${isPinned ? 'Pinned for today ✦' : 'Align & breathe'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="shuffleAffirmation()" class="btn-primary px-4 py-2 text-xs cursor-pointer">Shuffle Affirmation</button>
+                  <button onclick="pinAffirmation('${aff.id}')" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">${isPinned ? 'Pinned ✦' : 'Pin Today'}</button>
+                  <button onclick="copyAffirmation()" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Copy</button>
+                </div>
+                ${aff.custom ? `<button onclick="deleteCustomAffirmation('${aff.id}')" class="text-[11px] cursor-pointer" style="color: var(--status-risk);">Remove</button>` : ''}
+              </div>
+            </div>
+
+            <!-- Right Column: 3 Core Habits + Sunday Check-in (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <div class="sanctuary-card p-5 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] tracking-[0.2em] uppercase" style="color: var(--accent-aqua);">Low-Overwhelm Focus</span>
+                    <h3 class="font-serif-ed text-2xl font-semibold">3 Habits, Not 10</h3>
+                  </div>
+                  <button onclick="switchTab('habits')" class="text-[11px] underline cursor-pointer" style="color: var(--accent-lavender);">All habits</button>
+                </div>
+                <div class="space-y-2.5">
+                  ${coreHabits.map(h => {
+                    const done = !!h.checks[tISO];
+                    const streak = calcHabitStreak(h);
+                    return `
+                      <button onclick="toggleHabitCheck('${h.id}', '${tISO}')" class="w-full p-3.5 rounded-2xl border flex items-center justify-between text-left cursor-pointer transition"
+                        style="background: ${done ? 'var(--status-ahead-bg)' : 'var(--bg-input)'}; border-color: ${done ? 'rgba(94,234,212,0.45)' : 'var(--border-soft)'};">
+                        <span class="flex items-center gap-3 min-w-0">
+                          <span class="w-5 h-5 rounded-full border shrink-0 flex items-center justify-center text-[11px]"
+                            style="border-color: ${done ? 'var(--status-ahead)' : 'var(--border-strong)'}; background: ${done ? 'var(--status-ahead)' : 'transparent'}; color: #090613;">
+                            ${done ? '✓' : ''}
+                          </span>
+                          <span class="text-xs font-medium truncate ${done ? 'line-through opacity-75' : ''}">${escapeHtml(h.label)}</span>
+                        </span>
+                        <span class="text-[10px] font-mono-num ml-2 shrink-0" style="color: var(--text-muted);">${streak > 0 ? streak + 'd' : ''}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="sanctuary-card p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] tracking-[0.2em] uppercase" style="color: var(--accent-rose);">Weekly Ritual</span>
+                  <span class="text-xs font-mono-num font-semibold" style="color: var(--status-ahead);">🔥 ${state.weeklyStreak.count}w streak</span>
+                </div>
+                <h3 class="font-serif-ed text-xl font-semibold">Sunday 10-Min Check-In</h3>
+                <p class="text-xs" style="color: var(--text-secondary);">Log one tiny win, update one number, and protect your peace for the week ahead.</p>
+                <button onclick="completeWeeklyCheckIn()" class="btn-primary w-full py-2.5 px-4 text-xs cursor-pointer">
+                  ✦ Complete This Week’s Check-In
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 Pillar Momentum Rings -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            ${pillars.map(p => `
+              <button onclick="goalFilter='${p.id}'; switchTab('goals');" class="sanctuary-card p-4 flex sm:flex-col items-center sm:items-center gap-3.5 sm:gap-2 text-left sm:text-center cursor-pointer">
+                ${holoRing(p.stats.pct, p.id)}
+                <div>
+                  <h3 class="font-serif-ed text-xl font-semibold leading-tight">${p.label}</h3>
+                  <p class="text-[10px] mb-1.5" style="color: var(--text-muted);">${p.stats.count} active goals</p>
+                  <span class="inline-block text-[10px] px-2.5 py-0.5 rounded-full font-medium ${p.stats.badge}">${p.stats.status}</span>
+                </div>
+              </button>
+            `).join('')}
+          </section>
+
+          <!-- North Star Editable Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${[
+              { key: 'word', label: 'Word for 2027' },
+              { key: 'success', label: 'What Success Looks Like' },
+              { key: 'brave', label: 'One Brave Thing' },
+              { key: 'quit', label: 'One Thing to Quit' }
+            ].map(item => `
+              <div class="sanctuary-card p-4 space-y-1.5">
+                <span class="text-[10px] tracking-[0.2em] uppercase font-semibold holo-text">✦ ${item.label}</span>
+                <textarea rows="2" class="sanctuary-input w-full text-xs leading-relaxed resize-none"
+                  oninput="state.northStar['${item.key}']=this.value; saveState();"
+                  placeholder="Write softly...">${escapeHtml(state.northStar[item.key] || '')}</textarea>
+              </div>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function updateCountdownDOM() {
+      const el = document.getElementById('countdown-widget');
+      if (!el) return;
+      const now = getEffectiveNow();
+      const target2027 = new Date('2027-01-01T00:00:00');
+      const end2027 = new Date('2028-01-01T00:00:00');
+
+      if (now < target2027) {
+        const diff = Math.max(0, target2027 - now);
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        el.innerHTML = `
+          <p class="text-[10px] tracking-[0.22em] uppercase font-mono-num mb-2 holo-text">Countdown to 2027</p>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            ${[['Days', days], ['Hrs', hrs], ['Min', mins], ['Sec', secs]].map(([l, v]) => `
+              <div>
+                <div class="font-mono-num text-2xl sm:text-3xl font-semibold">${pad2(v)}</div>
+                <div class="text-[9px] uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">${l}</div>
+              </div>
+            `).join('')}
+          </div>`;
+      } else {
+        const elapsed = Math.min(100, Math.max(0, ((now - target2027) / (end2027 - target2027)) * 100));
+        const q = Math.min(4, Math.floor(now.getMonth() / 3) + 1);
+        const week = Math.min(52, Math.floor((now - target2027) / (7 * 86400000)) + 1);
+        const remDays = Math.max(0, Math.ceil((end2027 - now) / 86400000));
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] tracking-[0.2em] uppercase holo-text font-semibold">2027 Elapsed</span>
+            <span class="font-mono-num text-xl font-semibold">${elapsed.toFixed(1)}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden mb-3" style="background: var(--border-soft);">
+            <div class="h-full rounded-full holo-bar" style="width:${elapsed}%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono-num" style="color: var(--text-secondary);">
+            <span>Q${q} · Week ${week}</span>
+            <span>${now.getFullYear() >= 2028 ? '2028 Vault Open!' : remDays + ' days left'}</span>
+          </div>`;
+      }
+    }
+
+    function setAffirmCategory(cat) {
+      affirmCat = cat;
+      affirmIndex = 0;
+      affirmFlipped = true;
+      renderActiveTab();
+    }
+    function flipAffirmCard() {
+      affirmFlipped = !affirmFlipped;
+      const card = document.querySelector('.affirm-card');
+      if (card) card.classList.toggle('is-flipped', affirmFlipped);
+    }
+    function shuffleAffirmation() {
+      const list = filteredAffirmations();
+      if (!list.length) return;
+      affirmIndex = (affirmIndex + 1 + Math.floor(Math.random() * Math.max(1, list.length - 1))) % list.length;
+      affirmFlipped = true;
+      renderActiveTab();
+    }
+    function pinAffirmation(id) {
+      state.pinnedAffirmationId = id;
+      saveState();
+      launchConfetti();
+      showToast('Pinned as today’s affirmation!', '✦');
+      renderActiveTab();
+    }
+    function copyAffirmation() {
+      const list = filteredAffirmations();
+      const aff = list[affirmIndex % list.length];
+      if (aff) copyToClipboard('“' + aff.text + '” — ' + getBrandTitle(), 'Affirmation copied!');
+    }
+    function deleteCustomAffirmation(id) {
+      state.customAffirmations = (state.customAffirmations || []).filter(a => a.id !== id);
+      affirmIndex = 0;
+      saveState(); renderActiveTab(); showToast('Affirmation removed');
+    }
+
+    function completeWeeklyCheckIn() {
+      const t = todayISO();
+      if (state.weeklyStreak.lastCheckInDate === t) {
+        showToast('Already checked in today — enjoy the rest of your day!', '✦');
+        return;
+      }
+      state.weeklyStreak.count += 1;
+      state.weeklyStreak.lastCheckInDate = t;
+      saveState(); launchConfetti();
+      showToast('Weekly check-in logged! Streak: ' + state.weeklyStreak.count + 'w', '🔥');
+      renderActiveTab();
+    }
+
+    /* ==========================================================================
+       TAB 2: GOALS (CASCADING + CARRY-FORWARD MATH)
+       ========================================================================== */
+    function renderGoalsTab() {
+      const filters = [
+        { id: 'all', label: 'All Pillars' },
+        { id: 'money', label: 'Money' },
+        { id: 'health', label: 'Health' },
+        { id: 'growth', label: 'Growth' },
+        { id: 'fun', label: 'Fun' },
+        { id: 'people', label: 'People' }
+      ];
+      const filtered = state.goals.filter(g => goalFilter === 'all' || g.category === goalFilter);
+
+      return `
+        <div class="tab-panel space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[10px] tracking-[0.24em] uppercase font-mono-num holo-text font-semibold">Cascading Goals Engine</p>
+              <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">2027 Goals</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleCarryDemo()" class="btn-ghost px-3 py-2 text-xs cursor-pointer">
+                ${state.demoLoaded ? 'Clear Demo → Clean 2027' : 'Test Carry-Forward Demo'}
+              </button>
+              <button onclick="openIdeaLibrary()" class="btn-ghost px-3 py-2 text-xs cursor-pointer">Idea Library</button>
+              <button onclick="openAddGoalModal()" class="btn-primary px-4 py-2 text-xs cursor-pointer">+ Add Goal</button>
+            </div>
+          </div>
+
+          <!-- Carry-Forward Banner -->
+          <div class="sanctuary-card p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+            <div class="flex flex-wrap gap-1.5">
+              ${filters.map(f => `
+                <button onclick="goalFilter='${f.id}'; moneySubPanel=null; renderActiveTab();"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer border transition"
+                  style="background: ${goalFilter === f.id ? 'var(--holo-soft)' : 'transparent'}; border-color: ${goalFilter === f.id ? 'var(--border-strong)' : 'var(--border-soft)'}; color: ${goalFilter === f.id ? 'var(--text-primary)' : 'var(--text-muted)'};">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="state.carryMode=this.value; saveState(); renderActiveTab();" class="sanctuary-input text-xs py-1.5">
+                <option value="strict" ${state.carryMode === 'strict' ? 'selected' : ''}>Strict Carry-Forward (Q1→Q2)</option>
+                <option value="rebalance" ${state.carryMode === 'rebalance' ? 'selected' : ''}>Even Re-balance</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Money Helper Buttons -->
+          ${(goalFilter === 'money' || goalFilter === 'all') ? `
+            <div class="flex flex-wrap gap-2">
+              <button onclick="moneySubPanel = moneySubPanel==='wishlist'?null:'wishlist'; renderActiveTab();" class="btn-ghost px-3.5 py-1.5 text-xs cursor-pointer">
+                ✦ 30-Day Wishlist (${state.wishlist.length})
+              </button>
+              <button onclick="moneySubPanel = moneySubPanel==='subs'?null:'subs'; renderActiveTab();" class="btn-ghost px-3.5 py-1.5 text-xs cursor-pointer">
+                Subscription Audit (${state.subscriptions.length})
+              </button>
+            </div>
+            ${moneySubPanel === 'wishlist' ? renderWishlistCard() : ''}
+            ${moneySubPanel === 'subs' ? renderSubsCard() : ''}
+          ` : ''}
+
+          <div class="space-y-4">
+            ${filtered.map(g => renderGoalCard(g)).join('') || `
+              <div class="sanctuary-card p-8 text-center">
+                <p class="font-serif-ed text-xl">No goals here yet.</p>
+                <p class="text-xs mt-1" style="color: var(--text-muted);">Tap “+ Add Goal” or browse the Idea Library.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGoalCard(g) {
+      const c = computeGoalCascade(g);
+      const isExp = !!expandedGoals[g.id];
+      const showMo = !!showMonthlyForGoal[g.id];
+      const unitLabel = formatDisplayUnit(g);
+      const step = Number(g.step) || (g.isCurrency ? 200 : 1);
+
+      return `
+        <article class="sanctuary-card p-5 ${g.paused ? 'opacity-60' : ''}">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-medium" style="background: var(--holo-soft); color: var(--accent-lavender); border: 1px solid var(--border-soft);">${g.category}</span>
+                <span class="text-[10px] px-2.5 py-0.5 rounded-full font-medium ${c.yearBadge}">${c.yearStatus}</span>
+                ${c.quarters[c.currentQIdx].carryIn > 0 ? `<span class="text-[10px] px-2 py-0.5 rounded-full badge-behind font-mono-num">+${fmtNum(c.quarters[c.currentQIdx].carryIn)} rollover</span>` : ''}
+              </div>
+              <h3 class="font-serif-ed text-xl sm:text-2xl font-semibold leading-snug">${escapeHtml(g.title)}</h3>
+              ${g.note ? `<p class="text-xs mt-0.5" style="color: var(--text-muted);">${escapeHtml(g.note)}</p>` : ''}
+              <p class="text-xs font-mono-num mt-1.5" style="color: var(--text-secondary);">
+                ${fmtNum(c.totalActual)} / ${fmtNum(g.target, unitLabel)} (${Math.round(c.pct)}%) · Left: ${fmtNum(c.remainingAnnual, unitLabel)}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="quickLogGoal('${g.id}', -1)" class="btn-ghost px-2.5 py-1.5 text-xs font-mono-num cursor-pointer" title="Subtract step">-${step}</button>
+              <button onclick="quickLogGoal('${g.id}', 1)" class="btn-ghost px-3 py-1.5 text-xs font-mono-num cursor-pointer" title="Quick add">+${step}${g.isCurrency ? ' ' + state.currency : ''}</button>
+              <button onclick="toggleGoalExpand('${g.id}')" class="btn-primary px-3.5 py-1.5 text-xs cursor-pointer">${isExp ? 'Hide Math' : 'Q1–Q4'}</button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 rounded-full overflow-hidden mt-3.5" style="background: var(--border-soft);">
+            <div class="h-full rounded-full holo-bar transition-all duration-500" style="width:${c.pct}%;"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-[11px]" style="color: var(--text-muted);">
+            <span class="font-mono-num">
+              ${QUARTERS[c.currentQIdx]} effective pace (${c.daysLeftInQ}d left):
+              <strong style="color: var(--text-primary);">${fmtNum(c.perMonthNeeded, unitLabel)}/mo</strong> · ${fmtNum(c.perWeekNeeded, unitLabel)}/wk · ${fmtNum(c.perDayNeeded, unitLabel)}/d
+            </span>
+            <div class="flex items-center gap-3">
+              <button onclick="togglePauseGoal('${g.id}')" class="hover:underline cursor-pointer">${g.paused ? 'Resume' : 'Pause'}</button>
+              <button onclick="deleteGoal('${g.id}')" class="hover:underline cursor-pointer" style="color: var(--status-risk);">Delete</button>
+            </div>
+          </div>
+
+          ${isExp ? `
+            <div class="mt-4 pt-4 border-t space-y-4" style="border-color: var(--border-soft);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-medium" style="color: var(--accent-aqua);">
+                  ${state.carryMode === 'strict' ? 'Shortfalls automatically roll into next quarter’s Effective Target' : 'Remaining target evenly redistributed across remaining quarters'}
+                </span>
+                <button onclick="showMonthlyForGoal['${g.id}']=!showMonthlyForGoal['${g.id}']; renderActiveTab();" class="btn-ghost px-3 py-1 text-[11px] cursor-pointer">
+                  ${showMo ? 'Hide Jan–Dec Log' : 'Edit Monthly Actuals'}
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${c.quarters.map((q, idx) => `
+                  <div class="rounded-2xl p-3.5 border space-y-1.5" style="background: var(--bg-input); border-color: ${idx === c.currentQIdx ? 'var(--border-strong)' : 'var(--border-soft)'};">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif-ed text-lg font-semibold">${q.q}</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${q.badgeClass}">${q.status}</span>
+                    </div>
+                    <div class="text-[11px] space-y-1 font-mono-num" style="color: var(--text-secondary);">
+                      <div class="flex justify-between"><span>Base</span><span>${fmtNum(q.base)}</span></div>
+                      <div class="flex justify-between"><span>Carry-In</span><span style="color: ${q.carryIn > 0 ? 'var(--status-behind)' : 'inherit'};">${q.carryIn > 0 ? '+' : ''}${fmtNum(q.carryIn)}</span></div>
+                      <div class="flex justify-between font-semibold" style="color: var(--text-primary);"><span>Effective</span><span>${fmtNum(q.effective)}</span></div>
+                      <div class="flex justify-between"><span>Actual</span><span style="color: var(--accent-aqua);">${fmtNum(q.actual)}</span></div>
+                      <div class="flex justify-between"><span>Carry-Out</span><span>${fmtNum(q.carryOut)}</span></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${showMo ? `
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                  ${MONTHS.map((m, mi) => `
+                    <label class="flex flex-col gap-1 text-[10px] font-mono-num" style="color: var(--text-muted);">
+                      <span>${m}</span>
+                      <input type="number" min="0" step="any" value="${g.monthly[mi] || 0}"
+                        onchange="updateGoalMonth('${g.id}', ${mi}, this.value)"
+                        class="sanctuary-input py-1.5 px-2 text-xs font-mono-num w-full" />
+                    </label>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function toggleCarryDemo() {
+      if (!state.demoLoaded) {
+        const sav = state.goals.find(g => g.id === 'g-savings');
+        const ns = state.goals.find(g => g.id === 'g-nospend');
+        const bk = state.goals.find(g => g.id === 'g-books');
+        if (sav) { sav.monthly[0] = 600; sav.monthly[1] = 600; sav.monthly[2] = 600; expandedGoals['g-savings'] = true; }
+        if (ns) { ns.monthly[0] = 1; ns.monthly[1] = 0; ns.monthly[2] = 1; expandedGoals['g-nospend'] = true; }
+        if (bk) { bk.monthly[0] = 1; bk.monthly[1] = 1; bk.monthly[2] = 0; }
+        state.previewDate = '2027-04-10';
+        state.demoLoaded = true;
+        saveState(); applyTheme(); renderActiveTab();
+        showToast('Demo loaded! See Q1 shortfall roll right into Q2.', '⏱');
+      } else {
+        state.goals.forEach(g => { g.monthly = Array(12).fill(0); });
+        state.previewDate = 'live';
+        state.demoLoaded = false;
+        saveState(); applyTheme(); renderActiveTab();
+        showToast('Cleared back to a clean 2027 slate!', '✦');
+      }
+    }
+
+    function renderWishlistCard() {
+      const now = getEffectiveNow();
+      return `
+        <div class="sanctuary-card p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif-ed text-2xl font-semibold">30-Day Wishlist</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">A wishlist, not a cart. Cool off for 30 days before buying wants.</p>
+            </div>
+            <button onclick="openAddWishlistModal()" class="btn-primary px-3 py-1.5 text-xs cursor-pointer">+ Add</button>
+          </div>
+          <div class="space-y-2.5">
+            ${state.wishlist.map(w => {
+              const daysPassed = Math.floor((now - new Date(w.dateAdded + 'T00:00:00')) / 86400000);
+              const left = Math.max(0, 30 - daysPassed);
+              return `
+                <div class="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="background: var(--bg-input); border-color: var(--border-soft);">
+                  <div>
+                    <div class="text-sm font-medium">${escapeHtml(w.name)} <span class="text-xs font-mono-num ml-1 holo-text">${Number(w.price).toLocaleString()} ${state.currency}</span></div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">${w.status === 'waiting' ? (left === 0 ? 'Ready to decide!' : left + ' days left to wait') : 'Marked: ' + escapeHtml(w.status)}</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="setWishlistStatus('${w.id}','Bought')" class="btn-ghost px-2.5 py-1 text-[11px] cursor-pointer">Buy</button>
+                    <button onclick="setWishlistStatus('${w.id}','Skipped')" class="btn-ghost px-2.5 py-1 text-[11px] cursor-pointer">Skip</button>
+                    <button onclick="deleteWishlist('${w.id}')" class="text-sm px-2 cursor-pointer" style="color: var(--status-risk);">×</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderSubsCard() {
+      const total = state.subscriptions.filter(s => s.keep).reduce((a, b) => a + Number(b.cost || 0), 0);
+      return `
+        <div class="sanctuary-card p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif-ed text-2xl font-semibold">Subscription Audit</h3>
+              <p class="text-xs font-mono-num" style="color: var(--text-secondary);">Active monthly total: ${total.toLocaleString()} ${state.currency}</p>
+            </div>
+            <button onclick="openAddSubModal()" class="btn-primary px-3 py-1.5 text-xs cursor-pointer">+ Add</button>
+          </div>
+          <div class="space-y-2">
+            ${state.subscriptions.map(s => `
+              <div class="p-3 rounded-2xl border flex items-center justify-between" style="background: var(--bg-input); border-color: var(--border-soft);">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" ${s.keep ? 'checked' : ''} onchange="toggleSub('${s.id}')" class="w-4 h-4 accent-purple-500" />
+                  <span class="text-xs ${!s.keep ? 'line-through opacity-60' : ''}">${escapeHtml(s.name)}</span>
+                </label>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-mono-num" style="color: var(--accent-aqua);">${s.cost} ${state.currency}/mo</span>
+                  <button onclick="deleteSub('${s.id}')" class="text-sm cursor-pointer" style="color: var(--status-risk);">×</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function toggleGoalExpand(id) { expandedGoals[id] = !expandedGoals[id]; renderActiveTab(); }
+    function quickLogGoal(id, mult) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      const now = getEffectiveNow();
+      const mIdx = now.getFullYear() === 2027 ? now.getMonth() : 0;
+      const step = Number(g.step) || (g.isCurrency ? 200 : 1);
+      g.monthly[mIdx] = Math.max(0, (Number(g.monthly[mIdx]) || 0) + step * mult);
+      saveState();
+      if (mult > 0) { launchConfetti(); showToast('Logged +' + step + ' ' + formatDisplayUnit(g), '✦'); }
+      renderActiveTab();
+    }
+    function updateGoalMonth(id, mi, val) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      g.monthly[mi] = Math.max(0, Number(val) || 0);
+      saveState(); renderActiveTab();
+    }
+    function togglePauseGoal(id) { const g = state.goals.find(x => x.id === id); if (g) { g.paused = !g.paused; saveState(); renderActiveTab(); } }
+    function deleteGoal(id) { state.goals = state.goals.filter(x => x.id !== id); saveState(); renderActiveTab(); showToast('Goal removed'); }
+    function setWishlistStatus(id, st) { const w = state.wishlist.find(x => x.id === id); if (w) { w.status = st; saveState(); renderActiveTab(); if (st === 'Skipped') { launchConfetti(); showToast('Saved that money for your peace!', '✦'); } } }
+    function deleteWishlist(id) { state.wishlist = state.wishlist.filter(x => x.id !== id); saveState(); renderActiveTab(); }
+    function toggleSub(id) { const s = state.subscriptions.find(x => x.id === id); if (s) { s.keep = !s.keep; saveState(); renderActiveTab(); } }
+    function deleteSub(id) { state.subscriptions = state.subscriptions.filter(x => x.id !== id); saveState(); renderActiveTab(); }
+
+    /* ==========================================================================
+       TAB 3: HABITS (3 CORE HABITS, NOT 10 + HOLOGRAPHIC TIMER)
+       ========================================================================== */
+    function calcHabitStreak(h) {
+      let streak = 0;
+      const base = getEffectiveNow();
+      for (let i = 0; i < 365; i++) {
+        const d = new Date(base);
+        d.setDate(d.getDate() - i);
+        const key = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        if (h.checks[key]) streak++;
+        else if (i > 0) break;
+      }
+      return streak;
+    }
+
+    function renderHabitsTab() {
+      const now = getEffectiveNow();
+      const tISO = todayISO();
+      const dayLabels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+      const weekDates = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      });
+
+      const visibleHabits = showAllHabits ? state.habits : state.habits.filter(h => h.pinned);
+      const y = now.getFullYear(), m = now.getMonth();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const heatCells = Array.from({ length: daysInMonth }, (_, i) => {
+        const key = y + '-' + pad2(m + 1) + '-' + pad2(i + 1);
+        const count = state.habits.reduce((acc, h) => acc + (h.checks[key] ? 1 : 0), 0);
+        const lvl = count === 0 ? 0 : count <= 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+        return `<div title="Day ${i + 1}: ${count} habits" class="aspect-square rounded-lg flex items-center justify-center text-[10px] font-mono-num" style="background: var(--heat-${lvl}); color: ${lvl >= 3 ? '#fff' : 'var(--text-muted)'};">${i + 1}</div>`;
+      }).join('');
+      const mood = state.moodLog[tISO] || { rating: 0, note: '' };
+
+      return `
+        <div class="tab-panel space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[10px] tracking-[0.24em] uppercase font-mono-num holo-text font-semibold">Gentle Rhythm</p>
+              <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">Daily Habits & Reset</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="showAllHabits=!showAllHabits; renderActiveTab();" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">
+                ${showAllHabits ? 'Focus Mode: 3 Core' : 'Show All ' + state.habits.length + ' Habits'}
+              </button>
+              <button onclick="openAddHabitModal()" class="btn-primary px-3.5 py-2 text-xs cursor-pointer">+ Add Habit</button>
+            </div>
+          </div>
+
+          <!-- Habit Grid -->
+          <section class="sanctuary-card p-5 overflow-x-auto">
+            <p class="text-xs mb-3" style="color: var(--text-secondary);">Tap ★ to choose your 3 core habits pinned on Home. Small consistency beats exhaustion.</p>
+            <table class="w-full min-w-[520px] text-left border-collapse">
+              <thead>
+                <tr class="text-[10px] uppercase tracking-wider font-mono-num" style="color: var(--text-muted);">
+                  <th class="pb-3 font-medium">Habit</th>
+                  ${dayLabels.map(l => `<th class="pb-3 text-center font-medium">${l}</th>`).join('')}
+                  <th class="pb-3 text-right font-medium">Streak</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" style="border-color: var(--border-soft);">
+                ${visibleHabits.map(h => `
+                  <tr>
+                    <td class="py-3 pr-3">
+                      <div class="flex items-center gap-2.5">
+                        <button onclick="togglePinHabit('${h.id}')" class="text-base cursor-pointer" title="Pin to Core 3">${h.pinned ? '<span class="holo-text">★</span>' : '<span style="color: var(--text-muted);">☆</span>'}</button>
+                        <span class="text-xs font-medium">${escapeHtml(h.label)}</span>
+                      </div>
+                    </td>
+                    ${weekDates.map(wd => {
+                      const c = !!h.checks[wd];
+                      return `
+                        <td class="py-3 text-center">
+                          <button onclick="toggleHabitCheck('${h.id}','${wd}')" class="w-8 h-8 rounded-xl border text-xs cursor-pointer transition"
+                            style="background: ${c ? 'var(--holo-gradient)' : 'var(--bg-input)'}; border-color: ${c ? 'rgba(255,255,255,0.4)' : 'var(--border-soft)'}; color: #fff;">
+                            ${c ? '✓' : ''}
+                          </button>
+                        </td>`;
+                    }).join('')}
+                    <td class="py-3 text-right text-xs font-mono-num" style="color: var(--accent-aqua);">${calcHabitStreak(h)}d</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Holographic Reset Timer -->
+            <section class="sanctuary-card prism-border p-5 flex flex-col items-center text-center gap-4">
+              <div>
+                <span class="text-[10px] tracking-[0.2em] uppercase holo-text font-semibold">Reset Timer</span>
+                <h3 class="font-serif-ed text-2xl font-semibold" id="timer-label">${escapeHtml(timerLabel)}</h3>
+              </div>
+              <div class="relative flex items-center justify-center">
+                <svg width="154" height="154" viewBox="0 0 154 154">
+                  <defs>
+                    <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f472b6"/>
+                      <stop offset="50%" stop-color="#a78bfa"/>
+                      <stop offset="100%" stop-color="#38bdf8"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="77" cy="77" r="66" fill="none" stroke="var(--border-soft)" stroke-width="7"/>
+                  <circle id="timer-ring" cx="77" cy="77" r="66" fill="none" stroke="url(#timerGrad)" stroke-width="7"
+                    stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="0" transform="rotate(-90 77 77)"/>
+                </svg>
+                <div class="absolute flex flex-col items-center">
+                  <div id="timer-display" class="font-mono-num text-3xl font-semibold">10:00</div>
+                  <div class="text-[10px] mt-0.5" style="color: var(--text-muted);" id="timer-phase">Inhale 4 · Hold 4 · Exhale 4</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-1.5">
+                <button onclick="setTimerPreset(5, '5-Min Breathwork')" class="btn-ghost px-2.5 py-1 text-[11px] cursor-pointer">5m Breath</button>
+                <button onclick="setTimerPreset(10, '10-Min Evening Reset')" class="btn-ghost px-2.5 py-1 text-[11px] cursor-pointer">10m Reset</button>
+                <button onclick="setTimerPreset(20, '20-Min Walk')" class="btn-ghost px-2.5 py-1 text-[11px] cursor-pointer">20m Walk</button>
+              </div>
+              <div class="flex gap-2 w-full">
+                <button onclick="toggleTimer()" id="timer-btn" class="btn-primary flex-1 py-2.5 text-xs cursor-pointer">${timerRunning ? 'Pause' : 'Start'}</button>
+                <button onclick="resetTimer()" class="btn-ghost px-4 py-2.5 text-xs cursor-pointer">Reset</button>
+              </div>
+            </section>
+
+            <!-- Consistency Heatmap -->
+            <section class="sanctuary-card p-5 space-y-3">
+              <div>
+                <span class="text-[10px] tracking-[0.2em] uppercase" style="color: var(--accent-aqua);">${FULL_MONTHS[m]}</span>
+                <h3 class="font-serif-ed text-2xl font-semibold">Prism Heatmap</h3>
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">${heatCells}</div>
+            </section>
+
+            <!-- Tomorrow Top 3 + Energy -->
+            <section class="sanctuary-card p-5 space-y-4">
+              <div>
+                <h3 class="font-serif-ed text-xl font-semibold mb-2">Plan Tomorrow Tonight</h3>
+                <div class="space-y-2">
+                  ${state.tomorrowPlan.map((p, i) => `
+                    <div class="flex items-center gap-2">
+                      <input type="checkbox" ${p.done ? 'checked' : ''} onchange="state.tomorrowPlan[${i}].done=this.checked; saveState();" class="accent-purple-500 w-4 h-4" />
+                      <input type="text" value="${escapeHtml(p.text)}" placeholder="Priority ${i + 1}..." oninput="state.tomorrowPlan[${i}].text=this.value; saveState();" class="sanctuary-input w-full py-1.5 text-xs" />
+                    </div>`).join('')}
+                </div>
+              </div>
+              <div class="pt-3 border-t" style="border-color: var(--border-soft);">
+                <p class="text-[10px] uppercase tracking-wider mb-2" style="color: var(--accent-lavender);">Today’s Energy</p>
+                <div class="flex items-center gap-2 mb-2">
+                  ${[1, 2, 3, 4, 5].map(n => `
+                    <button onclick="setMood(${n})" class="w-9 h-9 rounded-full border text-sm cursor-pointer transition"
+                      style="background: ${mood.rating >= n ? 'var(--holo-soft)' : 'transparent'}; border-color: ${mood.rating >= n ? 'var(--border-strong)' : 'var(--border-soft)'};">
+                      ✦
+                    </button>`).join('')}
+                </div>
+                <input type="text" value="${escapeHtml(mood.note || '')}" placeholder="One gentle note about today..." oninput="setMoodNote(this.value)" class="sanctuary-input w-full py-1.5 text-xs" />
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleHabitCheck(id, dateKey) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      h.checks[dateKey] = !h.checks[dateKey];
+      saveState();
+      if (h.checks[dateKey]) { launchConfetti(); showToast('Checked: ' + h.label, '✦'); }
+      renderActiveTab();
+    }
+    function togglePinHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      if (!h.pinned && state.habits.filter(x => x.pinned).length >= 3) {
+        showToast('Unpin one habit first (3 core habits keeps it calm!).', '✦');
+        return;
+      }
+      h.pinned = !h.pinned; saveState(); renderActiveTab();
+    }
+    function setMood(n) { const k = todayISO(); state.moodLog[k] = { ...(state.moodLog[k] || {}), rating: n }; saveState(); renderActiveTab(); }
+    function setMoodNote(note) { const k = todayISO(); state.moodLog[k] = { ...(state.moodLog[k] || {}), note }; saveState(); }
+    function setTimerPreset(min, label) {
+      clearInterval(timerInterval); timerRunning = false;
+      timerTotal = min * 60; timerSeconds = timerTotal; timerLabel = label;
+      const lbl = document.getElementById('timer-label');
+      if (lbl) lbl.textContent = label;
+      updateTimerDOM();
+    }
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval); timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          timerSeconds = Math.max(0, timerSeconds - 1);
+          updateTimerDOM();
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval); timerRunning = false;
+            playSoftChime(); launchConfetti();
+            showToast(timerLabel + ' complete. Well done!', '✦');
+            updateTimerDOM();
+          }
+        }, 1000);
+      }
+      updateTimerDOM();
+    }
+    function resetTimer() { clearInterval(timerInterval); timerRunning = false; timerSeconds = timerTotal; updateTimerDOM(); }
+    function updateTimerDOM() {
+      const disp = document.getElementById('timer-display');
+      const ring = document.getElementById('timer-ring');
+      const btn = document.getElementById('timer-btn');
+      if (disp) disp.textContent = pad2(Math.floor(timerSeconds / 60)) + ':' + pad2(timerSeconds % 60);
+      if (ring) ring.style.strokeDashoffset = String(414.69 * (1 - (timerTotal ? timerSeconds / timerTotal : 0)));
+      if (btn) btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    /* ==========================================================================
+       TAB 4: DATES & FUN
+       ========================================================================== */
+    function renderFunTab() {
+      const advDone = state.adventures.filter(a => a.done).length;
+      const pct = state.adventures.length ? Math.round((advDone / state.adventures.length) * 100) : 0;
+      return `
+        <div class="tab-panel space-y-6">
+          <div>
+            <p class="text-[10px] tracking-[0.24em] uppercase font-mono-num holo-text font-semibold">Joy & Keepsakes</p>
+            <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">One Date a Month & Fun</h2>
+          </div>
+
+          <!-- One Solo Date a Month -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.monthlyDates.map((d, i) => `
+              <div class="sanctuary-card p-4 flex flex-col justify-between gap-3 ${d.done ? 'prism-border' : ''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-mono-num holo-text font-semibold">${d.month} 2027</span>
+                    <h4 class="font-serif-ed text-xl font-semibold leading-snug ${d.done ? 'line-through opacity-75' : ''}">${escapeHtml(d.title)}</h4>
+                  </div>
+                  <button onclick="toggleMonthlyDate(${i})" class="w-8 h-8 rounded-full border shrink-0 flex items-center justify-center cursor-pointer transition"
+                    style="background: ${d.done ? 'var(--holo-gradient)' : 'transparent'}; border-color: ${d.done ? 'rgba(255,255,255,0.4)' : 'var(--border-strong)'}; color: #fff;">
+                    ${d.done ? '✓' : ''}
+                  </button>
+                </div>
+                <input type="text" value="${escapeHtml(d.note || '')}" placeholder="Where you went or a sweet note..." oninput="state.monthlyDates[${i}].note=this.value; saveState();" class="sanctuary-input py-1.5 text-xs" />
+                <div class="flex items-center justify-between text-xs">
+                  <div class="flex gap-1">
+                    ${[1, 2, 3, 4, 5].map(s => `<button onclick="state.monthlyDates[${i}].stars=${s}; saveState(); renderActiveTab();" class="cursor-pointer" style="color: ${d.stars >= s ? 'var(--accent-rose)' : 'var(--text-muted)'};">★</button>`).join('')}
+                  </div>
+                  <span class="font-mono-num text-[10px]" style="color: var(--text-muted);">${escapeHtml(d.date || '')}</span>
+                </div>
+              </div>`).join('')}
+          </section>
+
+          <!-- 12 Fresh Adventures Checklist -->
+          <section class="sanctuary-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-ed text-2xl font-semibold">12 Fresh Adventures</h3>
+                <p class="text-xs" style="color: var(--text-secondary);">Novel moments to try — zero repeats, pure sparkle.</p>
+              </div>
+              <span class="text-xs font-mono-num font-semibold holo-text">${advDone}/${state.adventures.length}</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--border-soft);">
+              <div class="h-full rounded-full holo-bar transition-all" style="width:${pct}%;"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${state.adventures.map(a => `
+                <button onclick="toggleAdventure('${a.id}')" class="p-3.5 rounded-2xl border text-left text-xs font-medium cursor-pointer transition min-h-[58px] flex items-center justify-between gap-2"
+                  style="background: ${a.done ? 'var(--holo-soft)' : 'var(--bg-input)'}; border-color: ${a.done ? 'var(--border-strong)' : 'var(--border-soft)'};">
+                  <span class="${a.done ? 'line-through opacity-75' : ''}">${escapeHtml(a.title)}</span>
+                  <span class="shrink-0 ${a.done ? 'holo-text' : ''}">${a.done ? '✦' : '○'}</span>
+                </button>`).join('')}
+            </div>
+          </section>
+
+          <!-- Books / Audiobooks / Movies Shelf -->
+          <section class="sanctuary-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif-ed text-2xl font-semibold">Books, Audiobooks & Cozy Cinema Shelf</h3>
+              <button onclick="openAddShelfModal()" class="btn-primary px-3 py-1.5 text-xs cursor-pointer">+ Add Title</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${state.shelf.map(sh => `
+                <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-2" style="background: var(--bg-input); border-color: var(--border-soft);">
+                  <div>
+                    <div class="text-sm font-medium">${escapeHtml(sh.title)}</div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(sh.type)}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="cycleShelfStatus('${sh.id}')" class="btn-ghost px-2.5 py-1 text-[10px] cursor-pointer">${escapeHtml(sh.status)}</button>
+                    <button onclick="deleteShelf('${sh.id}')" class="text-sm cursor-pointer" style="color: var(--status-risk);">×</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleMonthlyDate(i) {
+      const d = state.monthlyDates[i];
+      d.done = !d.done;
+      if (d.done) { d.date = todayISO(); launchConfetti(); showToast('Memory saved: ' + d.title, '✦'); }
+      saveState(); renderActiveTab();
+    }
+    function toggleAdventure(id) {
+      const a = state.adventures.find(x => x.id === id);
+      if (!a) return;
+      a.done = !a.done;
+      if (a.done) { launchConfetti(); showToast('Adventure checked off!', '✦'); }
+      saveState(); renderActiveTab();
+    }
+    function cycleShelfStatus(id) {
+      const sh = state.shelf.find(x => x.id === id);
+      if (!sh) return;
+      const order = ['Planned', 'In Progress', 'Done'];
+      sh.status = order[(order.indexOf(sh.status) + 1) % 3];
+      saveState(); renderActiveTab();
+    }
+    function deleteShelf(id) { state.shelf = state.shelf.filter(x => x.id !== id); saveState(); renderActiveTab(); }
+
+    /* ==========================================================================
+       TAB 5: REFLECTIONS & 2028 SEALED EMAIL VAULT
+       ========================================================================== */
+    function getMonthVaultDates(mIdx) {
+      const draftBy = '2027-' + pad2(mIdx + 1) + '-' + pad2(MONTH_DAYS_2027[mIdx]);
+      const sendOn = '2028-' + pad2(mIdx + 1) + '-01';
+      return {
+        draftBy,
+        sendOn,
+        draftLabel: MONTHS[mIdx] + ' ' + MONTH_DAYS_2027[mIdx] + ', 2027',
+        sendLabel: MONTHS[mIdx] + ' 1, 2028'
+      };
+    }
+
+    function buildMonthlyEmailPayload(mIdx) {
+      const r = state.reflections.monthly[mIdx] || {};
+      const dates = getMonthVaultDates(mIdx);
+      const nm = (state.displayName || '').trim();
+      const greet = nm ? 'Hey ' + FULL_MONTHS[mIdx] + ' 2028 ' + nm + ',' : 'Hey ' + FULL_MONTHS[mIdx] + ' 2028 Me,';
+      const subject = '2027 Time Capsule · ' + FULL_MONTHS[mIdx] + ' 2027 Reflection (for ' + dates.sendLabel + ')';
+      const bodyLines = [
+        greet,
+        '',
+        'You wrote and sealed this reflection at the end of ' + FULL_MONTHS[mIdx] + ' 2027 (' + dates.draftLabel + ').',
+        'Energy / Mood: ' + (r.mood ? r.mood + ' / 5 stars' : 'Not rated'),
+        '',
+        '✦ What worked & felt good:',
+        r.worked || '—',
+        '',
+        '✦ What drained me / didn’t work:',
+        r.didnt || '—',
+        '',
+        '✦ What shifts next:',
+        r.shift || '—',
+        '',
+        '✦ One memory to keep close:',
+        r.memory || '—',
+        '',
+        'With love from your 2027 Sanctuary · 111 · 444 · 777'
+      ];
+      return { subject, body: bodyLines.join('\n'), dates };
+    }
+
+    function renderReflectTab() {
+      const sealedCount = Object.values(state.reflections.monthly).filter(m => m && m.sealed).length;
+      const draftedCount = Object.values(state.reflections.monthly).filter(m => m && (m.worked || m.didnt || m.shift || m.memory)).length;
+
+      return `
+        <div class="tab-panel space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[10px] tracking-[0.24em] uppercase font-mono-num holo-text font-semibold">2027 → 2028 Email Time Capsule</p>
+              <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">Reflections Vault</h2>
+            </div>
+            <button onclick="downloadAllVaultICS()" class="btn-primary px-4 py-2 text-xs cursor-pointer">
+              Download All 12 Month-End .ics Reminders
+            </button>
+          </div>
+
+          <!-- Email + Honest Explanation Strip -->
+          <section class="sanctuary-card prism-border p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="space-y-1 max-w-xl">
+                <p class="text-xs font-medium">
+                  Draft & seal by the <span class="holo-text font-semibold">last day of each 2027 month</span> → Unlocks & sends on the <span class="holo-text font-semibold">1st of the matching 2028 month</span>.
+                </p>
+                <p class="text-[11px]" style="color: var(--text-muted);">
+                  Heads up: a browser-only HTML page cannot send emails while your device is off. Enter your email privately here (saved only in your browser), then use <strong>Open in Gmail (Schedule Send)</strong> or the free <strong>Auto-Email Setup (Google Apps Script)</strong> tab below for hands-free delivery.
+                </p>
+              </div>
+              <div class="flex flex-col gap-1.5 min-w-[230px]">
+                <label class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Recipient Email (local only)</label>
+                <input type="email" value="${escapeHtml(state.userEmail)}" oninput="state.userEmail=this.value.trim(); saveState();" onchange="showToast('Email saved locally!');" class="sanctuary-input py-1.5 text-xs font-mono-num" placeholder="you@gmail.com" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2 border-t text-[11px] font-mono-num" style="border-color: var(--border-soft); color: var(--text-secondary);">
+              <span>Drafted: <strong style="color: var(--text-primary);">${draftedCount}/12</strong></span>
+              <span>Sealed for 2028: <strong class="holo-text">${sealedCount}/12</strong></span>
+              <span>Annual Letter: <strong style="color: var(--text-primary);">${state.reflections.letterSealed ? 'Sealed' : 'Open'}</strong></span>
+            </div>
+          </section>
+
+          <!-- Sub-Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${[
+              { id: 'monthly', label: 'Monthly Vault (12)' },
+              { id: 'quarterly', label: 'Quarterly (Q1–Q4)' },
+              { id: 'letter', label: 'Annual Letter' },
+              { id: 'q2026', label: '16 Questions (2026)' },
+              { id: 'engine', label: 'Auto-Email Setup (Free)' }
+            ].map(t => `
+              <button onclick="activeReflectSubTab='${t.id}'; renderActiveTab();" class="px-3.5 py-2 rounded-full text-xs font-medium cursor-pointer border transition"
+                style="background: ${activeReflectSubTab === t.id ? 'var(--holo-soft)' : 'transparent'}; border-color: ${activeReflectSubTab === t.id ? 'var(--border-strong)' : 'var(--border-soft)'}; color: ${activeReflectSubTab === t.id ? 'var(--text-primary)' : 'var(--text-muted)'};">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${activeReflectSubTab === 'monthly' ? renderMonthlyVaultSubTab() : ''}
+          ${activeReflectSubTab === 'quarterly' ? renderQuarterlySubTab() : ''}
+          ${activeReflectSubTab === 'letter' ? renderAnnualLetterSubTab() : ''}
+          ${activeReflectSubTab === 'q2026' ? renderQ2026SubTab() : ''}
+          ${activeReflectSubTab === 'engine' ? renderAutoEmailEngineSubTab() : ''}
+        </div>
+      `;
+    }
+
+    function renderMonthlyVaultSubTab() {
+      const now = getEffectiveNow();
+      const mIdx = activeReflectMonth;
+      const r = state.reflections.monthly[mIdx] || { worked: '', didnt: '', shift: '', memory: '', mood: 0, sealed: false };
+      const dates = getMonthVaultDates(mIdx);
+      const unlockDateObj = new Date(dates.sendOn + 'T00:00:00');
+      const isUnlockedByDate = now >= unlockDateObj;
+      const daysUntilUnlock = Math.max(0, Math.ceil((unlockDateObj - now) / 86400000));
+      const lockedView = r.sealed && !isUnlockedByDate;
+
+      return `
+        <div class="space-y-4">
+          <!-- 12 Month Pills -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2">
+            ${MONTHS.map((m, i) => {
+              const mr = state.reflections.monthly[i] || {};
+              const hasText = mr.worked || mr.didnt || mr.shift || mr.memory;
+              const uDate = new Date(getMonthVaultDates(i).sendOn + 'T00:00:00');
+              const unlocked = mr.sealed && now >= uDate;
+              const icon = unlocked ? '💌' : mr.sealed ? '🔒' : hasText ? '●' : '';
+              return `
+                <button onclick="activeReflectMonth=${i}; renderActiveTab();" class="p-2.5 rounded-xl border text-center text-xs font-medium cursor-pointer transition flex flex-col items-center gap-0.5"
+                  style="background: ${mIdx === i ? 'var(--holo-soft)' : 'var(--bg-card)'}; border-color: ${mIdx === i ? 'var(--border-strong)' : 'var(--border-soft)'};">
+                  <span>${m}</span>
+                  <span class="text-[10px] min-h-[14px]">${icon}</span>
+                </button>`;
+            }).join('')}
+          </div>
+
+          <!-- Selected Month Vault Card -->
+          <div class="sanctuary-card p-5 sm:p-6 space-y-4 relative">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif-ed text-3xl font-semibold">${FULL_MONTHS[mIdx]} 2027 Reflection</h3>
+                <div class="flex flex-wrap gap-2 mt-2 text-[11px] font-mono-num">
+                  <span class="px-2.5 py-1 rounded-full badge-onpace">Draft & save by: ${dates.draftLabel}</span>
+                  <span class="px-2.5 py-1 rounded-full badge-ahead">Auto-send on: ${dates.sendLabel}</span>
+                  ${r.syncedAt ? `<span class="px-2.5 py-1 rounded-full badge-done">Synced to Queue</span>` : ''}
+                </div>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-medium ${lockedView ? 'badge-behind' : (r.sealed && isUnlockedByDate ? 'badge-done' : 'badge-onpace')}">
+                ${lockedView ? 'Sealed · ' + daysUntilUnlock + 'd until 2028' : (r.sealed && isUnlockedByDate ? 'Unlocked for 2028!' : 'Open Draft')}
+              </span>
+            </div>
+
+            <!-- Mood Stars -->
+            <div class="flex items-center gap-2">
+              <span class="text-[11px]" style="color: var(--text-muted);">Month energy:</span>
+              ${[1, 2, 3, 4, 5].map(n => `
+                <button ${lockedView ? 'disabled' : ''} onclick="state.reflections.monthly[${mIdx}].mood=${n}; saveState(); renderActiveTab();" class="w-8 h-8 rounded-full border text-sm cursor-pointer"
+                  style="background: ${(r.mood || 0) >= n ? 'var(--holo-soft)' : 'transparent'}; border-color: ${(r.mood || 0) >= n ? 'var(--border-strong)' : 'var(--border-soft)'};">
+                  ★
+                </button>`).join('')}
+            </div>
+
+            <!-- Editor / Wax-Sealed Overlay -->
+            <div class="relative">
+              <div class="space-y-3 ${lockedView ? 'letter-sealed' : ''}">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                  <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);">
+                    <span>What worked & felt good?</span>
+                    <textarea rows="4" oninput="updateMonthlyRef(${mIdx},'worked',this.value)" class="sanctuary-input" placeholder="Wins, habits, gentle joys...">${escapeHtml(r.worked || '')}</textarea>
+                  </label>
+                  <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);">
+                    <span>What drained me / didn’t work?</span>
+                    <textarea rows="4" oninput="updateMonthlyRef(${mIdx},'didnt',this.value)" class="sanctuary-input" placeholder="Be honest and kind...">${escapeHtml(r.didnt || '')}</textarea>
+                  </label>
+                  <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);">
+                    <span>What shifts next month?</span>
+                    <textarea rows="4" oninput="updateMonthlyRef(${mIdx},'shift',this.value)" class="sanctuary-input" placeholder="One gentle adjustment...">${escapeHtml(r.shift || '')}</textarea>
+                  </label>
+                </div>
+                <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);">
+                  <span>One memory to read in ${FULL_MONTHS[mIdx]} 2028</span>
+                  <input type="text" value="${escapeHtml(r.memory || '')}" oninput="updateMonthlyRef(${mIdx},'memory',this.value)" class="sanctuary-input" placeholder="A song, café, feeling, or conversation..." />
+                </label>
+              </div>
+
+              ${lockedView ? `
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <div class="w-24 h-24 rounded-full wax-seal flex flex-col items-center justify-center text-white mb-3">
+                    <span class="text-xl wax-seal-spin">✦</span>
+                    <span class="text-[9px] uppercase tracking-widest mt-0.5 font-mono-num">Sealed</span>
+                  </div>
+                  <p class="font-serif-ed text-2xl font-semibold">Locked until ${dates.sendLabel}</p>
+                  <p class="text-xs font-mono-num mt-1" style="color: var(--text-secondary);">${daysUntilUnlock} days remaining · test via Preview Date dropdown</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-soft);">
+              ${!r.sealed ? `
+                <button onclick="saveDraftToast(${mIdx})" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Save Draft</button>
+                <button onclick="sealMonthlyCapsule(${mIdx})" class="btn-primary px-4 py-2 text-xs cursor-pointer">Seal & Queue for ${dates.sendLabel}</button>
+              ` : `
+                <button onclick="openUnsealModal('monthly', ${mIdx})" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Unseal / Edit</button>
+              `}
+              <button onclick="openGmailForMonth(${mIdx})" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Open in Gmail (Schedule Send)</button>
+              <button onclick="copyMonthlyEmail(${mIdx})" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Copy Email</button>
+              <button onclick="downloadSingleMonthICS(${mIdx})" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Month-End .ics</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuarterlySubTab() {
+      const q = activeReflectQuarter;
+      const qr = state.reflections.quarterly[q] || { worked: '', didnt: '', next: '', sealed: false };
+      const savGoal = state.goals.find(g => g.id === 'g-savings');
+      const nsGoal = state.goals.find(g => g.id === 'g-nospend');
+      const bkGoal = state.goals.find(g => g.id === 'g-books');
+      const savQ = savGoal ? getGoalQuarterActuals(savGoal)[q] : 0;
+      const nsQ = nsGoal ? getGoalQuarterActuals(nsGoal)[q] : 0;
+      const bkQ = bkGoal ? getGoalQuarterActuals(bkGoal)[q] : 0;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            ${QUARTERS.map((lbl, idx) => `
+              <button onclick="activeReflectQuarter=${idx}; renderActiveTab();" class="px-4 py-2 rounded-full text-xs font-medium cursor-pointer border"
+                style="background: ${q === idx ? 'var(--holo-soft)' : 'transparent'}; border-color: ${q === idx ? 'var(--border-strong)' : 'var(--border-soft)'};">
+                ${lbl} 2027 ${state.reflections.quarterly[idx]?.sealed ? '🔒' : ''}
+              </button>`).join('')}
+          </div>
+          <div class="sanctuary-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif-ed text-2xl font-semibold">${QUARTERS[q]} Review & Snapshot</h3>
+              <button onclick="state.reflections.quarterly[${q}].sealed=!state.reflections.quarterly[${q}].sealed; saveState(); renderActiveTab();" class="btn-primary px-3.5 py-1.5 text-xs cursor-pointer">
+                ${qr.sealed ? 'Unseal Quarter' : 'Seal Quarter'}
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-soft);">
+                <div class="text-[10px] uppercase" style="color: var(--text-muted);">Saved</div>
+                <div class="font-mono-num text-lg font-semibold">${savQ.toLocaleString()} ${state.currency}</div>
+              </div>
+              <div class="p-3 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-soft);">
+                <div class="text-[10px] uppercase" style="color: var(--text-muted);">No-Spend</div>
+                <div class="font-mono-num text-lg font-semibold">${nsQ} wks</div>
+              </div>
+              <div class="p-3 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-soft);">
+                <div class="text-[10px] uppercase" style="color: var(--text-muted);">Books</div>
+                <div class="font-mono-num text-lg font-semibold">${bkQ}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);"><span>What worked?</span><textarea rows="3" oninput="state.reflections.quarterly[${q}].worked=this.value; saveState();" class="sanctuary-input">${escapeHtml(qr.worked || '')}</textarea></label>
+              <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);"><span>What didn’t?</span><textarea rows="3" oninput="state.reflections.quarterly[${q}].didnt=this.value; saveState();" class="sanctuary-input">${escapeHtml(qr.didnt || '')}</textarea></label>
+              <label class="flex flex-col gap-1.5 text-xs" style="color: var(--text-secondary);"><span>What shifts next quarter?</span><textarea rows="3" oninput="state.reflections.quarterly[${q}].next=this.value; saveState();" class="sanctuary-input">${escapeHtml(qr.next || '')}</textarea></label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnnualLetterSubTab() {
+      const now = getEffectiveNow();
+      const targetStr = state.reflections.letterSendDate || '2028-01-01';
+      const unlocked = now >= new Date(targetStr + 'T00:00:00');
+      const lockedView = state.reflections.letterSealed && !unlocked;
+
+      return `
+        <section class="sanctuary-card p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] tracking-[0.22em] uppercase holo-text font-semibold">Annual Time Capsule</span>
+              <h3 class="font-serif-ed text-3xl font-semibold">Letter to December 2027 / 2028 You</h3>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-mono-num" style="color: var(--text-secondary);">
+              <span>Open / Send:</span>
+              <input type="date" value="${escapeHtml(targetStr)}" onchange="state.reflections.letterSendDate=this.value; saveState(); renderActiveTab();" class="sanctuary-input py-1 text-xs" />
+            </label>
+          </div>
+          <div class="relative">
+            <textarea rows="7" placeholder="Dear future me reading this at the end of 2027..." oninput="state.reflections.letter=this.value; saveState();"
+              class="sanctuary-input w-full leading-relaxed ${lockedView ? 'letter-sealed' : ''}">${escapeHtml(state.reflections.letter || '')}</textarea>
+            ${lockedView ? `
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div class="w-24 h-24 rounded-full wax-seal flex flex-col items-center justify-center text-white">
+                  <span class="text-xl">✦</span>
+                  <span class="text-[9px] uppercase tracking-widest mt-0.5 font-mono-num">Sealed</span>
+                </div>
+                <span class="text-xs font-mono-num mt-2">Opens ${escapeHtml(targetStr)}</span>
+              </div>
+            ` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${!state.reflections.letterSealed ? `
+              <button onclick="sealAnnualLetter()" class="btn-primary px-4 py-2 text-xs cursor-pointer">Seal Until ${escapeHtml(targetStr)}</button>
+            ` : `
+              <button onclick="openUnsealModal('annual', 0)" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Break Wax Seal</button>
+            `}
+            <button onclick="openGmailForAnnual()" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Open in Gmail (Schedule Send)</button>
+            <button onclick="copyAnnualLetter()" class="btn-ghost px-3.5 py-2 text-xs cursor-pointer">Copy Letter</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQ2026SubTab() {
+      return `
+        <section class="sanctuary-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif-ed text-2xl font-semibold">16 Questions About 2026</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Answer one softly each night before 2027 begins.</p>
+            </div>
+            <span class="text-xs font-mono-num holo-text font-semibold">${activeQ2026Index + 1} / 16</span>
+          </div>
+          <div class="rounded-2xl p-5 border space-y-3" style="background: var(--bg-input); border-color: var(--border-soft);">
+            <p class="font-serif-ed italic text-2xl leading-snug">“${QUESTIONS_2026[activeQ2026Index]}”</p>
+            <textarea rows="3" placeholder="Write softly..." oninput="state.reflections.q2026[${activeQ2026Index}]=this.value; saveState();" class="sanctuary-input w-full">${escapeHtml(state.reflections.q2026[activeQ2026Index] || '')}</textarea>
+          </div>
+          <div class="flex justify-between">
+            <button onclick="activeQ2026Index=(activeQ2026Index+15)%16; renderActiveTab();" class="btn-ghost px-4 py-2 text-xs cursor-pointer">← Previous</button>
+            <button onclick="activeQ2026Index=(activeQ2026Index+1)%16; renderActiveTab();" class="btn-primary px-4 py-2 text-xs cursor-pointer">Next →</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function getAppsScriptCode() {
+      return [
+        '// ================================================================',
+        '// 2027 SANCTUARY — FREE AUTO-EMAIL TIME CAPSULE ENGINE',
+        '// 1. Create a blank Google Sheet -> Extensions -> Apps Script',
+        '// 2. Paste this code & save -> Run setupDailyTrigger() ONCE',
+        '// 3. Deploy -> New deployment -> Web app (Execute as: Me, Access: Anyone)',
+        '// 4. Paste the Web App URL into your Sanctuary Reflections tab!',
+        '// ================================================================',
+        '',
+        'function getSheet() {',
+        '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  var sh = ss.getSheetByName("Reflections") || ss.insertSheet("Reflections");',
+        '  if (sh.getLastRow() === 0) {',
+        '    sh.appendRow(["ID", "Title", "Email", "Subject", "Body", "DraftBy", "SendOn", "Status", "DraftId"]);',
+        '  }',
+        '  return sh;',
+        '}',
+        '',
+        'function doPost(e) {',
+        '  var data = JSON.parse(e.postData.contents);',
+        '  var sh = getSheet();',
+        '  var rows = sh.getDataRange().getValues();',
+        '  var items = data.items || [];',
+        '  items.forEach(function(item) {',
+        '    var found = -1;',
+        '    for (var i = 1; i < rows.length; i++) {',
+        '      if (rows[i][0] === item.id) { found = i + 1; break; }',
+        '    }',
+        '    var vals = [item.id, item.title, data.email, item.subject, item.body, item.draftBy, item.sendOn, item.status || "Queued", ""];',
+        '    if (found > -1) {',
+        '      vals[8] = rows[found - 1][8] || "";',
+        '      sh.getRange(found, 1, 1, 9).setValues([vals]);',
+        '    } else {',
+        '      sh.appendRow(vals);',
+        '    }',
+        '  });',
+        '  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function runDailyScheduler() {',
+        '  var sh = getSheet();',
+        '  var rows = sh.getDataRange().getValues();',
+        '  var today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");',
+        '  for (var i = 1; i < rows.length; i++) {',
+        '    var email = rows[i][2], subj = rows[i][3], body = rows[i][4];',
+        '    var draftBy = String(rows[i][5]).slice(0, 10);',
+        '    var sendOn = String(rows[i][6]).slice(0, 10);',
+        '    var status = rows[i][7], draftId = rows[i][8];',
+        '    if (status === "Queued" && draftBy && today >= draftBy && today < sendOn && !draftId) {',
+        '      var d = GmailApp.createDraft(email, subj, body);',
+        '      sh.getRange(i + 1, 8).setValue("Drafted");',
+        '      sh.getRange(i + 1, 9).setValue(d.getId());',
+        '    }',
+        '    if ((status === "Queued" || status === "Drafted") && sendOn && today >= sendOn) {',
+        '      if (draftId) { GmailApp.getDraft(draftId).send(); }',
+        '      else { GmailApp.sendEmail(email, subj, body); }',
+        '      sh.getRange(i + 1, 8).setValue("Sent");',
+        '    }',
+        '  }',
+        '}',
+        '',
+        'function setupDailyTrigger() {',
+        '  ScriptApp.newTrigger("runDailyScheduler").timeBased().everyDays(1).atHour(8).create();',
+        '}'
+      ].join('\n');
+    }
+
+    function renderAutoEmailEngineSubTab() {
+      const queueRows = [];
+      for (let i = 0; i < 12; i++) {
+        const r = state.reflections.monthly[i] || {};
+        const d = getMonthVaultDates(i);
+        const hasText = r.worked || r.didnt || r.shift || r.memory;
+        queueRows.push({
+          title: FULL_MONTHS[i] + ' 2027',
+          draftBy: d.draftBy,
+          sendOn: d.sendOn,
+          status: r.sealed ? (r.syncedAt ? 'Synced' : 'Sealed') : (hasText ? 'Draft' : 'Empty')
+        });
+      }
+      queueRows.push({
+        title: 'Annual Letter',
+        draftBy: '2027-12-31',
+        sendOn: state.reflections.letterSendDate || '2028-01-01',
+        status: state.reflections.letterSealed ? 'Sealed' : (state.reflections.letter ? 'Draft' : 'Empty')
+      });
+
+      return `
+        <div class="space-y-5">
+          <section class="sanctuary-card prism-border p-5 space-y-4">
+            <div>
+              <h3 class="font-serif-ed text-2xl font-semibold">Free Auto-Email Engine (Google Apps Script)</h3>
+              <p class="text-xs mt-1" style="color: var(--text-secondary);">
+                Want emails truly sent automatically on the 1st of every 2028 month even when your phone & laptop are off? Connect your own private Google Sheet in 3 minutes (zero cost, zero third-party servers!).
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-soft);"><strong>1. Paste Script</strong><br/>Create a Google Sheet → Extensions → Apps Script → paste the script below & run <code>setupDailyTrigger</code> once.</div>
+              <div class="p-3.5 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-soft);"><strong>2. Deploy Web App</strong><br/>Deploy → New deployment → Web app (Execute as: Me, Access: Anyone) and copy the <code>/exec</code> URL.</div>
+              <div class="p-3.5 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-soft);"><strong>3. Paste & Sync</strong><br/>Save the URL below. Every sealed month becomes a Gmail Draft at month-end 2027 and sends automatically in 2028!</div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" value="${escapeHtml(state.appsScriptUrl || '')}" onchange="state.appsScriptUrl=this.value.trim(); saveState();" placeholder="https://script.google.com/macros/s/.../exec" class="sanctuary-input flex-1 text-xs font-mono-num" />
+              <button onclick="syncReflectionsToEngine()" class="btn-primary px-4 py-2 text-xs cursor-pointer">Sync Sealed Now</button>
+              <button onclick="copyToClipboard(getAppsScriptCode(), 'Apps Script copied!')" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Copy Script Code</button>
+            </div>
+            ${state.lastSyncTime ? `<p class="text-[11px] font-mono-num" style="color: var(--status-ahead);">Last synced: ${escapeHtml(state.lastSyncTime)}</p>` : ''}
+          </section>
+
+          <!-- 2028 Outbox Queue Table -->
+          <section class="sanctuary-card p-5 overflow-x-auto">
+            <h3 class="font-serif-ed text-2xl font-semibold mb-3">2028 Outbox Queue</h3>
+            <table class="w-full min-w-[440px] text-left text-xs border-collapse">
+              <thead>
+                <tr class="text-[10px] uppercase tracking-wider font-mono-num" style="color: var(--text-muted);">
+                  <th class="pb-2.5">Capsule</th>
+                  <th class="pb-2.5">Draft & Save By (2027)</th>
+                  <th class="pb-2.5">Auto-Send On (2028)</th>
+                  <th class="pb-2.5 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y font-mono-num" style="border-color: var(--border-soft);">
+                ${queueRows.map(row => `
+                  <tr>
+                    <td class="py-2.5 font-sans font-medium">${row.title}</td>
+                    <td class="py-2.5" style="color: var(--text-secondary);">${row.draftBy}</td>
+                    <td class="py-2.5" style="color: var(--accent-aqua);">${row.sendOn}</td>
+                    <td class="py-2.5 text-right">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] ${row.status === 'Synced' || row.status === 'Sealed' ? 'badge-ahead' : 'badge-onpace'}">${row.status}</span>
+                    </td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </section>
+        </div>
+      `;
+    }
+
+    function updateMonthlyRef(mIdx, key, val) {
+      if (!state.reflections.monthly[mIdx]) state.reflections.monthly[mIdx] = {};
+      state.reflections.monthly[mIdx][key] = val;
+      saveState();
+    }
+    function saveDraftToast(mIdx) { saveState(); showToast(FULL_MONTHS[mIdx] + ' 2027 draft saved!', '✦'); }
+    function sealMonthlyCapsule(mIdx) {
+      if (!state.reflections.monthly[mIdx]) state.reflections.monthly[mIdx] = {};
+      state.reflections.monthly[mIdx].sealed = true;
+      state.reflections.monthly[mIdx].sealedAt = new Date().toISOString();
+      saveState(); launchConfetti();
+      showToast(FULL_MONTHS[mIdx] + ' sealed until ' + getMonthVaultDates(mIdx).sendLabel + '!', '🔒');
+      renderActiveTab();
+    }
+    function sealAnnualLetter() {
+      state.reflections.letterSealed = true;
+      state.reflections.letterSealedAt = new Date().toISOString();
+      saveState(); launchConfetti();
+      showToast('Annual letter sealed with holographic wax!', '🔒');
+      renderActiveTab();
+    }
+    function openUnsealModal(type, idx) {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-2">Break Wax Seal Early?</h3>
+        <p class="text-xs mb-5" style="color: var(--text-secondary);">Unsealing lets you edit this capsule right away. You can seal it again whenever you finish.</p>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Keep Sealed</button>
+          <button onclick="confirmUnseal('${type}', ${idx})" class="btn-primary px-4 py-2 text-xs cursor-pointer">Break Seal</button>
+        </div>
+      `);
+    }
+    function confirmUnseal(type, idx) {
+      if (type === 'monthly') state.reflections.monthly[idx].sealed = false;
+      else state.reflections.letterSealed = false;
+      saveState(); closeModal(); renderActiveTab(); showToast('Seal opened for editing');
+    }
+    function copyMonthlyEmail(mIdx) {
+      const p = buildMonthlyEmailPayload(mIdx);
+      copyToClipboard('To: ' + (state.userEmail || '[your email]') + '\nSubject: ' + p.subject + '\n\n' + p.body, FULL_MONTHS[mIdx] + ' email copied!');
+    }
+    function openGmailForMonth(mIdx) {
+      const p = buildMonthlyEmailPayload(mIdx);
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(state.userEmail || '') +
+                  '&su=' + encodeURIComponent(p.subject) +
+                  '&body=' + encodeURIComponent(p.body);
+      window.open(url, '_blank', 'noopener');
+      showToast('Opening Gmail compose — tap arrow next to Send → Schedule Send!', '💌');
+    }
+    function openGmailForAnnual() {
+      const nm = (state.displayName || '').trim();
+      const subj = 'Letter to Future ' + (nm || 'Me') + ' (Opens ' + (state.reflections.letterSendDate || '2028-01-01') + ')';
+      const body = state.reflections.letter || 'Dear future me...';
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(state.userEmail || '') +
+                  '&su=' + encodeURIComponent(subj) +
+                  '&body=' + encodeURIComponent(body);
+      window.open(url, '_blank', 'noopener');
+      showToast('Opening Gmail compose — use Schedule Send for 2028!', '💌');
+    }
+    function copyAnnualLetter() {
+      copyToClipboard(state.reflections.letter || '', 'Annual letter copied!');
+    }
+
+    async function syncReflectionsToEngine() {
+      if (!state.userEmail) {
+        showToast('Enter your Recipient Email at the top of Reflect first.', '!');
+        return;
+      }
+      if (!state.appsScriptUrl || !state.appsScriptUrl.startsWith('https://')) {
+        showToast('Paste your deployed Google Apps Script Web App URL first.', '!');
+        return;
+      }
+      const items = [];
+      for (let i = 0; i < 12; i++) {
+        const r = state.reflections.monthly[i];
+        if (r && r.sealed) {
+          const p = buildMonthlyEmailPayload(i);
+          items.push({ id: 'm-2027-' + pad2(i + 1), title: FULL_MONTHS[i] + ' 2027', subject: p.subject, body: p.body, draftBy: p.dates.draftBy, sendOn: p.dates.sendOn, status: 'Queued' });
+        }
+      }
+      if (state.reflections.letterSealed) {
+        const nm = (state.displayName || '').trim();
+        items.push({ id: 'annual-2027', title: 'Annual Letter 2027', subject: 'Letter to Future ' + (nm || 'Me') + ' (2027 → 2028)', body: state.reflections.letter || '', draftBy: '2027-12-31', sendOn: state.reflections.letterSendDate || '2028-01-01', status: 'Queued' });
+      }
+      if (!items.length) {
+        showToast('Seal at least one monthly reflection or your annual letter first.', '!');
+        return;
+      }
+      try {
+        await fetch(state.appsScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ email: state.userEmail, items })
+        });
+        const stamp = new Date().toLocaleString();
+        for (let i = 0; i < 12; i++) {
+          if (state.reflections.monthly[i] && state.reflections.monthly[i].sealed) state.reflections.monthly[i].syncedAt = stamp;
+        }
+        state.lastSyncTime = stamp;
+        saveState(); launchConfetti(); renderActiveTab();
+        showToast('Sent ' + items.length + ' sealed capsule(s) to your Auto-Email Engine!', '✦');
+      } catch (err) {
+        showToast('Sync request failed — double-check Web App URL & access.', '!');
+      }
+    }
+
+    /* ==========================================================================
+       TAB 6: REMINDERS & BACKUP (.ICS PACK, JSON EXPORT/IMPORT, SETTINGS)
+       ========================================================================== */
+    function renderBackupTab() {
+      const now = getEffectiveNow();
+      const sorted = [...state.reminders].sort((a, b) => new Date(a.date) - new Date(b.date));
+      return `
+        <div class="tab-panel space-y-6">
+          <div>
+            <p class="text-[10px] tracking-[0.24em] uppercase font-mono-num holo-text font-semibold">Reminders, Settings & Hosting</p>
+            <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">Backup & Calendar</h2>
+          </div>
+
+          <!-- Personalize Locally -->
+          <section class="sanctuary-card prism-border p-5 space-y-3">
+            <div>
+              <h3 class="font-serif-ed text-2xl font-semibold">Personalize Privately (Local Browser Only)</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Anything typed here stays strictly on this device — never sent back to GitHub or any server.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1 text-[11px]" style="color: var(--text-muted);">
+                <span>Your Name / Nickname</span>
+                <input type="text" value="${escapeHtml(state.displayName || '')}" oninput="state.displayName=this.value; applyTheme(); saveState();" placeholder="e.g., Your first name" class="sanctuary-input py-2 text-xs" />
+              </label>
+              <label class="flex flex-col gap-1 text-[11px]" style="color: var(--text-muted);">
+                <span>Recipient Email (for 2028 Vault)</span>
+                <input type="email" value="${escapeHtml(state.userEmail || '')}" oninput="state.userEmail=this.value.trim(); saveState();" placeholder="you@gmail.com" class="sanctuary-input py-2 text-xs font-mono-num" />
+              </label>
+            </div>
+          </section>
+
+          <!-- JSON Backup & Vault .ics Pack -->
+          <section class="sanctuary-card p-5 space-y-4">
+            <h3 class="font-serif-ed text-2xl font-semibold">Data Safety & Smart Calendar Pack</h3>
+            <p class="text-xs" style="color: var(--text-secondary);">Everything saves automatically to this browser. Download a JSON snapshot monthly or when switching phones.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="exportJSON()" class="btn-primary px-4 py-2.5 text-xs cursor-pointer">Export JSON Backup</button>
+              <button onclick="document.getElementById('json-import-input').click()" class="btn-ghost px-4 py-2.5 text-xs cursor-pointer">Import JSON Backup</button>
+              <button onclick="downloadAllVaultICS()" class="btn-ghost px-4 py-2.5 text-xs cursor-pointer">Download 2027→2028 Vault .ics</button>
+              <button onclick="openResetModal()" class="btn-ghost px-4 py-2.5 text-xs cursor-pointer" style="color: var(--status-risk);">Reset All Data</button>
+            </div>
+          </section>
+
+          <!-- Appearance Settings -->
+          <section class="sanctuary-card p-5 space-y-3">
+            <h3 class="font-serif-ed text-2xl font-semibold">Sanctuary Settings</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="toggleTheme()" class="btn-ghost py-2.5 px-3 text-xs cursor-pointer">Theme: ${state.theme === 'dark' ? 'Obsidian Prism' : 'Opal Pearl'}</button>
+              <button onclick="toggleCurrency()" class="btn-ghost py-2.5 px-3 text-xs cursor-pointer font-mono-num">Currency: ${state.currency}</button>
+              <button onclick="state.showAngelNumbers=!state.showAngelNumbers; applyTheme(); saveState(); renderActiveTab();" class="btn-ghost py-2.5 px-3 text-xs cursor-pointer">Angel Numbers: ${state.showAngelNumbers ? 'On' : 'Off'}</button>
+            </div>
+          </section>
+
+          <!-- Important Dates & Birthdays -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-ed text-2xl font-semibold">Birthdays & Key Reminders</h3>
+                <p class="text-[11px]" style="color: var(--text-muted);">Tap <strong>+ Add Date</strong> to save your birthday & loved ones privately in this browser.</p>
+              </div>
+              <button onclick="openAddReminderModal()" class="btn-primary px-3.5 py-1.5 text-xs cursor-pointer">+ Add Date</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${sorted.map(r => {
+                const days = Math.ceil((new Date(r.date + 'T00:00:00') - now) / 86400000);
+                return `
+                  <div class="sanctuary-card p-4 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--holo-soft); color: var(--accent-lavender);">${escapeHtml(r.tag)}</span>
+                      <div class="font-serif-ed text-lg font-semibold mt-1 truncate">${escapeHtml(r.title)}</div>
+                      <div class="text-[11px] font-mono-num" style="color: var(--text-muted);">${r.date} · ${escapeHtml(r.recur)}</div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                      <span class="text-[10px] font-mono-num px-2 py-0.5 rounded-full" style="background: var(--bg-input); color: var(--accent-aqua);">${days < 0 ? 'Past' : days === 0 ? 'Today' : 'In ' + days + 'd'}</span>
+                      <div class="flex gap-2">
+                        <button onclick="downloadICS('${r.id}')" class="btn-ghost px-2.5 py-1 text-[10px] cursor-pointer">.ics</button>
+                        <button onclick="deleteReminder('${r.id}')" class="text-[10px] cursor-pointer" style="color: var(--status-risk);">×</button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Free Hosting Quick Guide -->
+          <section class="sanctuary-card p-5 space-y-2">
+            <h3 class="font-serif-ed text-xl font-semibold">Privacy-Clean & Ready for Free Hosting</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+              1) Upload this <code>index.html</code> file to a public <strong>GitHub Pages</strong> repo (or <strong>Tiiny Host</strong>). 2) Open your live URL on your phone and tap <strong>Add to Home Screen</strong>. 3) Fill in your name, email, and birthday privately right here in <strong>Backup</strong> — your data stays only in your browser!
+            </p>
+          </section>
+        </div>
+      `;
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '2027-sanctuary-backup-' + todayISO() + '.json';
+      a.click(); URL.revokeObjectURL(url);
+      showToast('JSON backup downloaded!', '✦');
+    }
+
+    function triggerDownloadText(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      a.click(); URL.revokeObjectURL(url);
+    }
+
+    function downloadICS(id) {
+      const r = state.reminders.find(x => x.id === id);
+      if (!r) return;
+      const dt = r.date.replace(/-/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//2027 Sanctuary//EN',
+        'BEGIN:VEVENT', 'UID:' + r.id + '@sanctuary2027',
+        'DTSTAMP:' + dt + 'T090000Z', 'DTSTART;VALUE=DATE:' + dt,
+        'SUMMARY:' + r.title,
+        'DESCRIPTION:2027 Sanctuary (' + r.tag + ')',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      triggerDownloadText(r.title.replace(/[^a-z0-9]/gi, '_') + '.ics', ics);
+      showToast('Calendar reminder (.ics) downloaded!', '📅');
+    }
+
+    function downloadSingleMonthICS(mIdx) {
+      const d = getMonthVaultDates(mIdx);
+      const dtDraft = d.draftBy.replace(/-/g, '');
+      const dtSend = d.sendOn.replace(/-/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//2027 Sanctuary//EN',
+        'BEGIN:VEVENT', 'UID:draft-' + mIdx + '@sanctuary2027', 'DTSTAMP:' + dtDraft + 'T180000Z',
+        'DTSTART;VALUE=DATE:' + dtDraft,
+        'SUMMARY:Draft & Seal ' + FULL_MONTHS[mIdx] + ' 2027 Reflection',
+        'DESCRIPTION:Open 2027 Sanctuary to save & seal your ' + FULL_MONTHS[mIdx] + ' reflection for ' + d.sendLabel + '.',
+        'END:VEVENT',
+        'BEGIN:VEVENT', 'UID:open-' + mIdx + '@sanctuary2027', 'DTSTAMP:' + dtSend + 'T090000Z',
+        'DTSTART;VALUE=DATE:' + dtSend,
+        'SUMMARY:Time Capsule Opens: ' + FULL_MONTHS[mIdx] + ' 2027',
+        'DESCRIPTION:Read your sealed ' + FULL_MONTHS[mIdx] + ' 2027 reflection!',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      triggerDownloadText('Vault_' + MONTHS[mIdx] + '_2027_to_2028.ics', ics);
+      showToast(MONTHS[mIdx] + ' draft + 2028 open reminders downloaded!', '📅');
+    }
+
+    function downloadAllVaultICS() {
+      const events = [];
+      for (let i = 0; i < 12; i++) {
+        const d = getMonthVaultDates(i);
+        const dtDraft = d.draftBy.replace(/-/g, '');
+        const dtSend = d.sendOn.replace(/-/g, '');
+        events.push(
+          'BEGIN:VEVENT', 'UID:vault-draft-' + i + '@sanctuary2027', 'DTSTAMP:' + dtDraft + 'T180000Z',
+          'DTSTART;VALUE=DATE:' + dtDraft,
+          'SUMMARY:Draft & Seal ' + FULL_MONTHS[i] + ' 2027 Reflection',
+          'DESCRIPTION:Save & seal in 2027 Sanctuary (scheduled for ' + d.sendLabel + ').',
+          'END:VEVENT',
+          'BEGIN:VEVENT', 'UID:vault-open-' + i + '@sanctuary2027', 'DTSTAMP:' + dtSend + 'T090000Z',
+          'DTSTART;VALUE=DATE:' + dtSend,
+          'SUMMARY:2027 Time Capsule Opens: ' + FULL_MONTHS[i],
+          'DESCRIPTION:Read the reflection you sealed at the end of ' + FULL_MONTHS[i] + ' 2027!',
+          'END:VEVENT'
+        );
+      }
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//2027 Sanctuary//EN', ...events, 'END:VCALENDAR'].join('\r\n');
+      triggerDownloadText('2027_to_2028_Vault_Reminders.ics', ics);
+      showToast('All 24 draft & open reminders downloaded!', '📅');
+    }
+    function deleteReminder(id) { state.reminders = state.reminders.filter(x => x.id !== id); saveState(); renderActiveTab(); }
+
+    /* ==========================================================================
+       MODALS
+       ========================================================================== */
+    function showModal(html) {
+      const ov = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      if (!ov || !box) return;
+      box.innerHTML = html;
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+    }
+    function closeModal() {
+      const ov = document.getElementById('modal-overlay');
+      if (!ov) return;
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+
+    function openAddAffirmationModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Write Your Own Affirmation</h3>
+        <form onsubmit="submitAffirmation(event)" class="space-y-3">
+          <textarea required name="text" rows="3" placeholder="I am stepping into 2027 with calm confidence..." class="sanctuary-input w-full"></textarea>
+          <select name="cat" class="sanctuary-input w-full">
+            <option>Quiet Confidence</option><option>Abundance</option><option>Peace & Energy</option><option>Body & Rest</option><option>Joy & Play</option>
+          </select>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Save Affirmation</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitAffirmation(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const item = { id: 'caf-' + Date.now(), cat: f.get('cat'), text: f.get('text').trim(), custom: true };
+      state.customAffirmations = [item, ...(state.customAffirmations || [])];
+      affirmCat = 'All'; affirmIndex = 0; affirmFlipped = true;
+      saveState(); closeModal(); renderActiveTab(); launchConfetti(); showToast('Affirmation saved!', '✦');
+    }
+
+    function openAddGoalModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Add Custom Goal</h3>
+        <form onsubmit="submitAddGoal(event)" class="space-y-3">
+          <input required name="title" placeholder="Goal title..." class="sanctuary-input w-full" />
+          <div class="grid grid-cols-2 gap-3">
+            <select name="category" class="sanctuary-input">
+              <option value="money">Money</option><option value="health">Health</option>
+              <option value="growth">Growth</option><option value="fun">Fun</option><option value="people">People</option>
+            </select>
+            <input required name="target" type="number" min="1" step="any" placeholder="Annual target" class="sanctuary-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input required name="unit" placeholder="Unit (EGP, dates, books)" class="sanctuary-input" />
+            <input name="step" type="number" min="1" value="1" placeholder="Quick + step" class="sanctuary-input" />
+          </div>
+          <input name="note" placeholder="Short encouraging subtitle (optional)" class="sanctuary-input w-full" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Add Goal</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitAddGoal(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const t = Number(f.get('target'));
+      const u = String(f.get('unit')).trim();
+      const isCur = u.toUpperCase() === 'EGP' || u.toUpperCase() === 'USD';
+      state.goals.unshift({
+        id: 'g-' + Date.now(), title: f.get('title'), category: f.get('category'),
+        target: t, unit: u, isCurrency: isCur, step: Number(f.get('step')) || 1,
+        note: f.get('note') || '', paused: false,
+        qBase: [t / 4, t / 4, t / 4, t / 4], monthly: Array(12).fill(0)
+      });
+      saveState(); closeModal(); renderActiveTab(); showToast('Goal added!', '✦');
+    }
+
+    function openIdeaLibrary() {
+      showModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serif-ed text-2xl font-semibold">Idea Library</h3>
+          <button onclick="closeModal()" class="text-xl cursor-pointer">×</button>
+        </div>
+        <div class="space-y-2.5">
+          ${IDEA_LIBRARY.map((it, i) => `
+            <div class="p-3 rounded-2xl border flex items-center justify-between gap-2" style="background: var(--bg-input); border-color: var(--border-soft);">
+              <div>
+                <div class="text-sm font-medium">${escapeHtml(it.title)}</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${it.category} · ${it.target} ${it.unit}/yr</div>
+              </div>
+              <button onclick="addIdeaGoal(${i})" class="btn-primary px-3 py-1.5 text-xs shrink-0 cursor-pointer">+ Add</button>
+            </div>`).join('')}
+        </div>
+      `);
+    }
+    function addIdeaGoal(i) {
+      const it = IDEA_LIBRARY[i];
+      state.goals.unshift({
+        id: 'g-' + Date.now(), title: it.title, category: it.category, target: it.target,
+        unit: it.unit, isCurrency: !!it.isCurrency, step: 1, note: it.note || '', paused: false,
+        qBase: [it.target / 4, it.target / 4, it.target / 4, it.target / 4], monthly: Array(12).fill(0)
+      });
+      saveState(); closeModal(); renderActiveTab(); showToast('Added: ' + it.title, '✦');
+    }
+
+    function openAddHabitModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Add Gentle Habit</h3>
+        <form onsubmit="submitHabit(event)" class="space-y-3">
+          <input required name="label" placeholder="Habit title..." class="sanctuary-input w-full" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Add Habit</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitHabit(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      state.habits.push({ id: 'h-' + Date.now(), label: f.get('label'), pinned: false, checks: {} });
+      showAllHabits = true; saveState(); closeModal(); renderActiveTab(); showToast('Habit added!');
+    }
+
+    function openAddWishlistModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Add to 30-Day Wishlist</h3>
+        <form onsubmit="submitWishlist(event)" class="space-y-3">
+          <input required name="name" placeholder="Item name..." class="sanctuary-input w-full" />
+          <input required name="price" type="number" min="1" placeholder="Price (${state.currency})" class="sanctuary-input w-full" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Save</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitWishlist(e) {
+      e.preventDefault(); const f = new FormData(e.target);
+      state.wishlist.unshift({ id: 'w-' + Date.now(), name: f.get('name'), price: Number(f.get('price')), dateAdded: todayISO(), status: 'waiting' });
+      saveState(); closeModal(); renderActiveTab();
+    }
+
+    function openAddSubModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Add Subscription</h3>
+        <form onsubmit="submitSub(event)" class="space-y-3">
+          <input required name="name" placeholder="Service name..." class="sanctuary-input w-full" />
+          <input required name="cost" type="number" min="0" placeholder="Monthly cost (${state.currency})" class="sanctuary-input w-full" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Add</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitSub(e) {
+      e.preventDefault(); const f = new FormData(e.target);
+      state.subscriptions.push({ id: 's-' + Date.now(), name: f.get('name'), cost: Number(f.get('cost')), keep: true });
+      saveState(); closeModal(); renderActiveTab();
+    }
+
+    function openAddShelfModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Add Book, Audiobook or Movie</h3>
+        <form onsubmit="submitShelf(event)" class="space-y-3">
+          <input required name="title" placeholder="Title..." class="sanctuary-input w-full" />
+          <select name="type" class="sanctuary-input w-full"><option>Book</option><option>Audiobook</option><option>Movie</option></select>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Add</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitShelf(e) {
+      e.preventDefault(); const f = new FormData(e.target);
+      state.shelf.unshift({ id: 'sh-' + Date.now(), title: f.get('title'), type: f.get('type'), status: 'Planned' });
+      saveState(); closeModal(); renderActiveTab();
+    }
+
+    function openAddReminderModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-4">Add Important Date</h3>
+        <form onsubmit="submitReminder(event)" class="space-y-3">
+          <input required name="title" placeholder="Birthday, concert, check-up..." class="sanctuary-input w-full" />
+          <input required name="date" type="date" value="2027-01-15" class="sanctuary-input w-full" />
+          <div class="grid grid-cols-2 gap-3">
+            <input name="recur" value="Annual" placeholder="Recurrence" class="sanctuary-input" />
+            <input name="tag" value="Personal" placeholder="Tag" class="sanctuary-input" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Add</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitReminder(e) {
+      e.preventDefault(); const f = new FormData(e.target);
+      state.reminders.push({ id: 'r-' + Date.now(), title: f.get('title'), date: f.get('date'), recur: f.get('recur') || 'Once', tag: f.get('tag') || 'Personal' });
+      saveState(); closeModal(); renderActiveTab();
+    }
+
+    function openResetModal() {
+      showModal(`
+        <h3 class="font-serif-ed text-2xl font-semibold mb-2">Reset Starter Template?</h3>
+        <p class="text-xs mb-5" style="color: var(--text-secondary);">This restores all default 2027 goals, dates, and settings. Export a JSON backup first if you want to keep your logged data.</p>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="btn-ghost px-4 py-2 text-xs cursor-pointer">Cancel</button>
+          <button onclick="state=getDefaultState(); saveState(); applyTheme(); closeModal(); renderNav(); renderActiveTab(); showToast('Sanctuary restored');" class="btn-primary px-4 py-2 text-xs cursor-pointer">Confirm Reset</button>
+        </div>
+      `);
+    }
+
+    /* ==========================================================================
+       BOOT
+       ========================================================================== */
+    document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+    document.getElementById('modal-overlay').addEventListener('click', (e) => { if (e.target.id === 'modal-overlay') closeModal(); });
+    document.getElementById('json-import-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const def = getDefaultState();
+          state = { ...def, ...parsed };
+          saveState(); applyTheme(); renderNav(); renderActiveTab();
+          showToast('Backup restored!', '✦');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', '!');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    applyTheme();
+    renderNav();
+    renderActiveTab();
+    updateSaveIndicator();
+    setInterval(() => {
+      if (state.activeTab === 'home') updateCountdownDOM();
+    }, 1000);
+  </script>
+</body>
+</html>
